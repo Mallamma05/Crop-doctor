@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Village Outbreak Radar</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e8f5e9;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .box {
+            background: white;
+            padding: 25px;
+            margin: 20px auto;
+            max-width: 500px;
+            border-radius: 15px;
+        }
+
+        button {
+            background: green;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🌾 Village Outbreak Radar</h1>
+
+    <p>AI-Based Crop Disease Detection</p>
+
+    <div class="box">
+
+        <h3>Upload Crop Image</h3>
+
+        <input type="file" id="cropImage"
+               accept="image/*">
+
+        <br><br>
+
+        <button onclick="detectDisease()">
+            Detect Disease
+        </button>
+
+        <h3 id="result"></h3>
+
+    </div>
+
+    <div class="box">
+
+        <h3>Village Outbreak Alert</h3>
+
+        <p>Village: Sample Village</p>
+
+        <p style="color:red;">
+            ⚠️ Demo Alert: Disease Risk is High
+        </p>
+
+    </div>
+
+    <div class="box">
+
+        <h3>Spray Cost Calculator</h3>
+
+        <input type="number" id="area"
+               placeholder="Land area in acres">
+
+        <br><br>
+
+        <input type="number" id="cost"
+               placeholder="Cost per acre">
+
+        <br><br>
+
+        <button onclick="calculateCost()">
+            Calculate Cost
+        </button>
+
+        <h3 id="total"></h3>
+
+    </div>
+
+    <script>
+
+        async function detectDisease() {
+
+            const file =
+                document.getElementById("cropImage").files[0];
+
+            if (!file) {
+                alert("Please upload a crop image");
+                return;
+            }
+
+            const formData = new FormData();
+
+            formData.append("image", file);
+
+            document.getElementById("result").innerText =
+                "Analyzing image...";
+
+            try {
+
+                const response = await fetch(
+                    "http://127.0.0.1:5000/detect",
+                    {
+                        method: "POST",
+                        body: formData
+                    }
+                );
+
+                const data = await response.json();
+
+                document.getElementById("result").innerText =
+                    "Result: " + data.disease;
+
+            } catch (error) {
+
+                document.getElementById("result").innerText =
+                    "Backend connection failed";
+
+            }
+        }
+
+        function calculateCost() {
+
+            const area =
+                Number(document.getElementById("area").value);
+
+            const cost =
+                Number(document.getElementById("cost").value);
+
+            document.getElementById("total").innerText =
+                "Total Cost: ₹" + (area * cost);
+
+        }
+
+    </script>
+
+</body>
+</html>
