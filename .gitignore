@@ -1,0 +1,7 @@
+Crop-doctor/
+backend_backup.py
+debug_uploaded_image.jpg
+debug_uploaded_image.png
+__pycache__/
+.venv/
+venv/

@@ -1,47 +1,109 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Village Outbreak Radar</title>
+    <title>CropDoctor - Smart Farming Assistant</title>
 
     <style>
         body {
-            font-family: Arial;
+            font-family: Arial, sans-serif;
             background: #e8f5e9;
             text-align: center;
             padding: 30px;
+            margin: 0;
+        }
+
+        h1 {
+            color: #176b32;
+        }
+
+        h2 {
+            color: #176b32;
         }
 
         .box {
             background: white;
             padding: 25px;
             margin: 20px auto;
-            max-width: 500px;
+            max-width: 550px;
             border-radius: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
         }
 
         button {
-            background: green;
+            background: #198754;
             color: white;
-            padding: 12px;
+            padding: 12px 20px;
             border: none;
             border-radius: 8px;
             cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #146c43;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 75%;
+            max-width: 280px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .result {
+            white-space: pre-line;
+            line-height: 1.7;
+        }
+
+        .treatment {
+            background: #f1f8e9;
+            border-left: 5px solid #198754;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: left;
+            line-height: 1.7;
+        }
+
+        .treatment h3 {
+            color: #176b32;
+        }
+
+        .treatment ul {
+            padding-left: 22px;
+        }
+
+        .warning {
+            color: #9a6700;
+            font-weight: bold;
+        }
+
+        .footer {
+            color: #555;
+            font-size: 13px;
+            margin-top: 30px;
         }
     </style>
 </head>
 
 <body>
 
-    <h1>🌾 Village Outbreak Radar</h1>
+    <h1>🌾 CropDoctor</h1>
+    <p>AI-Based Crop Disease Detection and Farmer Assistance</p>
 
-    <p>AI-Based Crop Disease Detection</p>
+
+    <!-- 1. AI CROP DISEASE DETECTION -->
 
     <div class="box">
 
-        <h3>Upload Crop Image</h3>
+        <h2>AI Crop Disease Detection</h2>
 
-        <input type="file" id="cropImage"
-               accept="image/*">
+        <p>Upload a tomato leaf image to identify possible disease.</p>
+
+        <input type="file" id="cropImage" accept="image/*">
 
         <br><br>
 
@@ -49,33 +111,93 @@
             Detect Disease
         </button>
 
-        <h3 id="result"></h3>
+        <h3 id="result" class="result"></h3>
+
+        <!-- NEW TREATMENT GUIDANCE SECTION -->
+
+        <div id="treatmentGuidance"></div>
 
     </div>
 
+
+    <!-- 2. VILLAGE OUTBREAK RADAR -->
+
     <div class="box">
 
-        <h3>Village Outbreak Alert</h3>
+        <h2>Village Outbreak Alert</h2>
 
         <p>Village: Sample Village</p>
 
-        <p style="color:red;">
-            ⚠️ Demo Alert: Disease Risk is High
+        <input type="number" id="reports"
+               min="0" step="1"
+               placeholder="Enter disease reports">
+
+        <br><br>
+
+        <button onclick="checkOutbreak()">
+            Check Outbreak Risk
+        </button>
+
+        <h3 id="outbreakResult" class="result"></h3>
+
+        <p class="warning">
+            Demo alert based on entered report count.
         </p>
 
     </div>
 
+
+    <!-- 3. WEATHER-BASED DISEASE FORECAST -->
+
     <div class="box">
 
-        <h3>Spray Cost Calculator</h3>
+        <h2>Weather-Based Disease Forecast</h2>
+
+        <input type="number" id="temperature"
+               placeholder="Temperature (°C)">
+
+        <br><br>
+
+        <input type="number" id="humidity"
+               min="0" max="100"
+               placeholder="Humidity (%)">
+
+        <br><br>
+
+        <input type="number" id="rainfall"
+               min="0"
+               placeholder="Rainfall (mm)">
+
+        <br><br>
+
+        <button onclick="checkWeather()">
+            Check Disease Risk
+        </button>
+
+        <h3 id="weatherResult" class="result"></h3>
+
+        <p class="warning">
+            Prototype risk estimate, not a verified disease forecast.
+        </p>
+
+    </div>
+
+
+    <!-- 4. SPRAY COST CALCULATOR -->
+
+    <div class="box">
+
+        <h2>Spray Cost Calculator</h2>
 
         <input type="number" id="area"
+               min="0.01" step="any"
                placeholder="Land area in acres">
 
         <br><br>
 
         <input type="number" id="cost"
-               placeholder="Cost per acre">
+               min="0" step="any"
+               placeholder="Estimated cost per acre">
 
         <br><br>
 
@@ -83,11 +205,58 @@
             Calculate Cost
         </button>
 
-        <h3 id="total"></h3>
+        <h3 id="total" class="result"></h3>
+
+        <p>Enter a cost supplied by your agricultural expert or product label.</p>
 
     </div>
 
+
+    <!-- 5. CROP TREATMENT GUIDANCE -->
+
+    <div class="box">
+
+        <h2>🌱 Crop Treatment Guidance</h2>
+
+        <p>
+            Understand possible disease symptoms and safe
+            crop-management practices.
+        </p>
+
+        <div id="generalGuidance" class="treatment">
+
+            <p>
+                Upload a tomato leaf image to receive
+                disease-related guidance here.
+            </p>
+
+        </div>
+
+        <p>
+            <a href="https://webapps.iihr.res.in/"
+               target="_blank" rel="noopener noreferrer">
+                Visit ICAR-IIHR Crop Management Portal
+            </a>
+        </p>
+
+        <p class="warning">
+            AI predictions are not confirmed diagnoses.
+            Consult an agricultural expert before choosing
+            any chemical or plant-protection product.
+        </p>
+
+    </div>
+
+
+    <div class="footer">
+        CropDoctor Prototype | AI for Smart Agriculture
+    </div>
+
+
     <script>
+
+
+        // 1. AI CROP DISEASE DETECTION
 
         async function detectDisease() {
 
@@ -95,50 +264,439 @@
                 document.getElementById("cropImage").files[0];
 
             if (!file) {
-                alert("Please upload a crop image");
+                alert("Please upload a crop image.");
                 return;
             }
-
-            const formData = new FormData();
-
-            formData.append("image", file);
 
             document.getElementById("result").innerText =
                 "Analyzing image...";
 
+            document.getElementById("treatmentGuidance").innerHTML = "";
+
+            const formData = new FormData();
+            formData.append("image", file);
+
             try {
 
-                const response = await fetch(
-                    "http://127.0.0.1:5000/detect",
-                    {
-                        method: "POST",
-                        body: formData
-                    }
-                );
+                const response = await fetch("/detect", {
+                    method: "POST",
+                    body: formData
+                });
 
                 const data = await response.json();
 
-                document.getElementById("result").innerText =
-                    "Result: " + data.disease;
+                if (!response.ok) {
+                    throw new Error(data.error || "Prediction failed");
+                }
 
-            } catch (error) {
+                const confidence = Number(data.confidence);
+
+                if (!Number.isFinite(confidence)) {
+                    throw new Error("Invalid confidence returned by server.");
+                }
+
+                let confidenceLabel;
+
+                if (confidence < 50) {
+                    confidenceLabel =
+                        "Low model confidence. Please upload a clearer image.";
+                }
+                else if (confidence < 75) {
+                    confidenceLabel =
+                        "Moderate model confidence.";
+                }
+                else {
+                    confidenceLabel =
+                        "Higher model confidence.";
+                }
 
                 document.getElementById("result").innerText =
-                    "Backend connection failed";
+                    "Disease: " + data.disease +
+                    "\nModel confidence: " + confidence.toFixed(2) + "%" +
+                    "\n" + confidenceLabel +
+                    "\n" + data.message;
+
+                showTreatmentGuidance(data.disease, confidence);
+
+            }
+            catch (error) {
+
+                document.getElementById("result").innerText =
+                    "Detection failed: " + error.message;
+
+                document.getElementById("treatmentGuidance").innerHTML = "";
 
             }
         }
 
+
+
+        // 2. TREATMENT AND PREVENTION GUIDANCE
+
+        function showTreatmentGuidance(disease, confidence) {
+
+            const guidance =
+                document.getElementById("treatmentGuidance");
+
+            if (confidence < 50) {
+
+                guidance.innerHTML = `
+                    <div class="treatment">
+                        <h3>⚠️ Uncertain Prediction</h3>
+
+                        <p>
+                            The model confidence is low.
+                            A reliable disease identification
+                            cannot be made from this result.
+                        </p>
+
+                        <ul>
+                            <li>Try uploading a clearer leaf image.</li>
+                            <li>Check more than one leaf on the plant.</li>
+                            <li>Ask an agricultural expert to confirm the symptoms.</li>
+                        </ul>
+                    </div>
+                `;
+
+                return;
+            }
+
+            const diseaseGuidance = {
+
+                "Bacterial Spot": {
+                    explanation:
+                        "A possible bacterial disease that can affect tomato leaves and fruit.",
+
+                    practices: [
+                        "Avoid handling plants when foliage is wet.",
+                        "Remove fallen infected plant material appropriately.",
+                        "Keep tools and growing areas clean.",
+                        "Seek expert confirmation before treatment."
+                    ]
+                },
+
+                "Early Blight": {
+                    explanation:
+                        "A fungal disease that commonly affects older tomato leaves.",
+
+                    practices: [
+                        "Remove fallen affected leaves from the growing area.",
+                        "Maintain good spacing and airflow between plants.",
+                        "Avoid unnecessary wetting of foliage.",
+                        "Use crop rotation where practical."
+                    ]
+                },
+
+                "Late Blight": {
+                    explanation:
+                        "A potentially serious tomato disease that can spread rapidly in favourable conditions.",
+
+                    practices: [
+                        "Inspect plants regularly for changing symptoms.",
+                        "Avoid moving potentially infected plant material.",
+                        "Maintain good airflow around plants.",
+                        "Seek prompt advice from an agricultural expert."
+                    ]
+                },
+
+                "Leaf Mold": {
+                    explanation:
+                        "A fungal disease commonly associated with humid conditions.",
+
+                    practices: [
+                        "Improve airflow around tomato plants.",
+                        "Avoid prolonged leaf wetness.",
+                        "Monitor plants regularly.",
+                        "Remove fallen plant debris."
+                    ]
+                },
+
+                "Septoria Leaf Spot": {
+                    explanation:
+                        "A fungal leaf disease that can cause spots on tomato foliage.",
+
+                    practices: [
+                        "Remove fallen affected leaves.",
+                        "Keep foliage as dry as practical.",
+                        "Maintain good spacing between plants.",
+                        "Use crop rotation where possible."
+                    ]
+                },
+
+                "Spider Mites": {
+                    explanation:
+                        "Tiny pests that can damage tomato leaves.",
+
+                    practices: [
+                        "Inspect the underside of leaves regularly.",
+                        "Monitor plants for signs of pest activity.",
+                        "Encourage beneficial insects where appropriate.",
+                        "Ask an agricultural expert to confirm pest identification."
+                    ]
+                },
+
+                "Target Spot": {
+                    explanation:
+                        "A possible fungal leaf disease affecting tomato plants.",
+
+                    practices: [
+                        "Remove fallen affected plant material.",
+                        "Maintain adequate airflow.",
+                        "Avoid unnecessary leaf wetness.",
+                        "Monitor plants for changes in symptoms."
+                    ]
+                },
+
+                "Tomato Yellow Leaf Curl Virus": {
+                    explanation:
+                        "A viral disease that can cause yellowing and curling of tomato leaves.",
+
+                    practices: [
+                        "Inspect plants regularly for symptoms.",
+                        "Seek expert confirmation of the diagnosis.",
+                        "Monitor nearby plants for similar symptoms.",
+                        "Ask an agricultural expert about appropriate crop-management measures."
+                    ]
+                },
+
+                "Tomato Mosaic Virus": {
+                    explanation:
+                        "A viral disease that can cause mosaic-like patterns and leaf distortion.",
+
+                    practices: [
+                        "Keep tools and hands clean when handling plants.",
+                        "Avoid unnecessary handling of suspected infected plants.",
+                        "Remove plant debris appropriately.",
+                        "Seek expert confirmation and management advice."
+                    ]
+                },
+
+                "Healthy": {
+                    explanation:
+                        "The model predicts that the uploaded leaf belongs to the healthy category.",
+
+                    practices: [
+                        "Continue regular plant inspections.",
+                        "Maintain suitable growing conditions.",
+                        "Keep the growing area clean.",
+                        "Monitor plants for new symptoms."
+                    ]
+                }
+
+            };
+
+            const info = diseaseGuidance[disease];
+
+            if (!info) {
+
+                guidance.innerHTML = `
+                    <div class="treatment">
+                        <h3>General Crop Guidance</h3>
+                        <p>
+                            No specific guidance is available
+                            for this prediction. Please consult
+                            an agricultural expert.
+                        </p>
+                    </div>
+                `;
+
+                return;
+            }
+
+            const listItems = info.practices
+                .map(item => `<li>${item}</li>`)
+                .join("");
+
+            guidance.innerHTML = `
+                <div class="treatment">
+
+                    <h3>🌿 Guidance for ${disease}</h3>
+
+                    <p><strong>About:</strong> ${info.explanation}</p>
+
+                    <strong>Suggested management practices:</strong>
+
+                    <ul>
+                        ${listItems}
+                    </ul>
+
+                    <p class="warning">
+                        This is general educational guidance,
+                        not a confirmed diagnosis or chemical recommendation.
+                    </p>
+
+                    <p>
+                        Consult a qualified agricultural expert
+                        for verified treatment and registered product information.
+                    </p>
+
+                </div>
+            `;
+        }
+
+
+
+        // 3. VILLAGE OUTBREAK DETECTION
+
+        async function checkOutbreak() {
+
+            const reportsValue =
+                document.getElementById("reports").value;
+
+            const reports = Number(reportsValue);
+
+            if (
+                reportsValue.trim() === "" ||
+                !Number.isInteger(reports) ||
+                reports < 0
+            ) {
+                alert("Please enter a valid number of reports.");
+                return;
+            }
+
+            document.getElementById("outbreakResult").innerText =
+                "Checking outbreak risk...";
+
+            try {
+
+                const response = await fetch("/outbreak", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        reports: reports
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Request failed");
+                }
+
+                document.getElementById("outbreakResult").innerText =
+                    "Total Reports: " + data.total_reports +
+                    "\nOutbreak Risk: " + data.outbreak_risk;
+
+            }
+            catch (error) {
+
+                document.getElementById("outbreakResult").innerText =
+                    "Error: " + error.message;
+
+            }
+        }
+
+
+
+        // 4. WEATHER-BASED DISEASE FORECAST
+
+        async function checkWeather() {
+
+            const temperatureValue =
+                document.getElementById("temperature").value;
+
+            const humidityValue =
+                document.getElementById("humidity").value;
+
+            const rainfallValue =
+                document.getElementById("rainfall").value;
+
+            if (
+                temperatureValue.trim() === "" ||
+                humidityValue.trim() === "" ||
+                rainfallValue.trim() === ""
+            ) {
+                alert("Please enter all weather values.");
+                return;
+            }
+
+            const temperature = Number(temperatureValue);
+            const humidity = Number(humidityValue);
+            const rainfall = Number(rainfallValue);
+
+            if (
+                !Number.isFinite(temperature) ||
+                !Number.isFinite(humidity) ||
+                !Number.isFinite(rainfall) ||
+                humidity < 0 || humidity > 100 ||
+                rainfall < 0
+            ) {
+                alert("Please enter valid weather values.");
+                return;
+            }
+
+            document.getElementById("weatherResult").innerText =
+                "Checking weather risk...";
+
+            try {
+
+                const response = await fetch("/weather", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        temperature: temperature,
+                        humidity: humidity,
+                        rainfall: rainfall
+                    })
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.error || "Weather check failed");
+                }
+
+                document.getElementById("weatherResult").innerText =
+                    "Temperature: " + data.temperature + " °C" +
+                    "\nHumidity: " + data.humidity + "%" +
+                    "\nRainfall: " + data.rainfall + " mm" +
+                    "\nDisease Risk: " + data.disease_risk;
+
+            }
+            catch (error) {
+
+                document.getElementById("weatherResult").innerText =
+                    "Error: " + error.message;
+
+            }
+        }
+
+
+
+        // 5. SPRAY COST CALCULATOR
+
         function calculateCost() {
 
-            const area =
-                Number(document.getElementById("area").value);
+            const areaValue =
+                document.getElementById("area").value;
 
-            const cost =
-                Number(document.getElementById("cost").value);
+            const costValue =
+                document.getElementById("cost").value;
+
+            const area = Number(areaValue);
+            const cost = Number(costValue);
+
+            if (
+                areaValue.trim() === "" ||
+                costValue.trim() === "" ||
+                !Number.isFinite(area) ||
+                !Number.isFinite(cost) ||
+                area <= 0 ||
+                cost < 0
+            ) {
+                alert("Please enter a valid area and cost.");
+                return;
+            }
+
+            const totalCost = area * cost;
 
             document.getElementById("total").innerText =
-                "Total Cost: ₹" + (area * cost);
+                "Total Estimated Cost: ₹" +
+                totalCost.toFixed(2);
 
         }
 

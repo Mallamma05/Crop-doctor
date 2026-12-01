@@ -1,64 +1,79 @@
-from flask import Flask, request, jsonify,render_template
-from flask_cors import CORS
-import cv2
+
+import os
 import numpy as np
 
-app = Flask(__name__)
+from flask import Flask, request, jsonify, render_template
+from flask_cors import CORS
+from tensorflow.keras.models import load_model
+from PIL import Image
+
+app = Flask(__name__, template_folder=".")
 CORS(app)
 
+# LOAD TRAINED AI MODEL
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+MODEL_PATH = os.path.join(
+    BASE_DIR, "models", "cropdoctor_best_model.keras"
+)
 
+model = load_model(MODEL_PATH)
+
+
+CLASS_NAMES = [
+    "Bacterial Spot",
+    "Early Blight",
+    "Late Blight",
+    "Leaf Mold",
+    "Septoria Leaf Spot",
+    "Spider Mites",
+    "Target Spot",
+    "Tomato Yellow Leaf Curl Virus",
+    "Tomato Mosaic Virus",
+    "Healthy"
+]
 # HOME PAGE
 @app.route("/")
 def home():
     return render_template("index.html")
 
 
-# CROP DISEASE DETECTION
+# AI CROP DISEASE DETECTION
 @app.route("/detect", methods=["POST"])
 def detect_disease():
 
     image_file = request.files.get("image")
 
     if image_file is None:
+        return jsonify({"error": "No image uploaded"}), 400
+
+    try:
+        image = Image.open(image_file.stream)
+        image = image.convert("RGB")
+        image = image.resize((160, 160))
+        image.save("debug_uploaded_image.png")
+        print("Uploaded image saved for comparison")
+
+        image_array = np.asarray(
+            image, dtype=np.float32
+        ) / 255.0
+
+        image_array = np.expand_dims(image_array, axis=0)
+
+        predictions = model.predict(image_array, verbose=0)[0]
+
+        predicted_index = int(np.argmax(predictions))
+        confidence = float(predictions[predicted_index]) * 100
+
+        disease = CLASS_NAMES[predicted_index]
+
         return jsonify({
-            "error": "No image uploaded"
-        }), 400
+            "disease": disease,
+            "confidence": round(confidence, 2),
+            "message": "Prototype prediction. Please confirm with an agricultural expert."
+        })
 
-    # Read image
-    image_bytes = image_file.read()
-
-    image_array = np.frombuffer(
-        image_bytes,
-        np.uint8
-    )
-
-    image = cv2.imdecode(
-        image_array,
-        cv2.IMREAD_COLOR
-    )
-
-    if image is None:
-        return jsonify({
-            "error": "Invalid image"
-        }), 400
-
-    # Image processing
-    image = cv2.resize(image, (224, 224))
-
-    image = cv2.cvtColor(
-        image,
-        cv2.COLOR_BGR2RGB
-    )
-
-    # Demo disease prediction
-    disease = "Possible Leaf Disease"
-    confidence = 85.5
-
-    return jsonify({
-        "disease": disease,
-        "confidence": confidence,
-        "message": "Please consult an agricultural expert"
-    })
+    except Exception as error:
+        return jsonify({"error": str(error)}), 400
 
 
 # VILLAGE OUTBREAK DETECTION
@@ -66,15 +81,12 @@ def detect_disease():
 def outbreak_detection():
 
     data = request.get_json()
-
     reports = data.get("reports", 0)
 
     if reports >= 10:
         risk = "HIGH"
-
     elif reports >= 5:
         risk = "MEDIUM"
-
     else:
         risk = "LOW"
 
@@ -96,10 +108,8 @@ def weather_prediction():
 
     if humidity > 80 and rainfall > 10:
         risk = "HIGH"
-
     elif humidity > 60:
         risk = "MEDIUM"
-
     else:
         risk = "LOW"
 
