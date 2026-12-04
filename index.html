@@ -1,706 +1,2300 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>CropDoctor - Smart Farming Assistant</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CropDoctor | Smart Farming Assistant</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #e8f5e9;
-            text-align: center;
-            padding: 30px;
-            margin: 0;
-        }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-        h1 {
-            color: #176b32;
-        }
+<style>
+:root {
+    --green:#176b45;
+    --dark:#103c2b;
+    --light:#edf7ef;
+    --cream:#fbfaf4;
+    --orange:#f2a541;
+    --red:#d94343;
+    --text:#24362c;
+    --muted:#718078;
+    --white:#fff;
+    --border:#dce8df;
+    --shadow:0 12px 35px rgba(24,75,48,.09);
+}
 
-        h2 {
-            color: #176b32;
-        }
+* {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
 
-        .box {
-            background: white;
-            padding: 25px;
-            margin: 20px auto;
-            max-width: 550px;
-            border-radius: 15px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-        }
+html { scroll-behavior:smooth; }
 
-        button {
-            background: #198754;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 15px;
-        }
+body {
+    font-family:'DM Sans',sans-serif;
+    color:var(--text);
+    background:var(--cream);
+    line-height:1.6;
+}
 
-        button:hover {
-            background: #146c43;
-        }
+button,input,select { font:inherit; }
+button { cursor:pointer; }
 
-        input {
-            padding: 10px;
-            margin: 5px;
-            width: 75%;
-            max-width: 280px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-        }
+nav {
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(255,255,255,.96);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    padding:13px 6%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
 
-        .result {
-            white-space: pre-line;
-            line-height: 1.7;
-        }
+.brand {
+    color:var(--green);
+    font-size:23px;
+    font-weight:800;
+}
 
-        .treatment {
-            background: #f1f8e9;
-            border-left: 5px solid #198754;
-            border-radius: 8px;
-            padding: 15px;
-            margin-top: 15px;
-            text-align: left;
-            line-height: 1.7;
-        }
+.brand span { color:var(--orange); }
 
-        .treatment h3 {
-            color: #176b32;
-        }
+.nav-links {
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
 
-        .treatment ul {
-            padding-left: 22px;
-        }
+.nav-links a {
+    text-decoration:none;
+    color:var(--text);
+    font-size:14px;
+    font-weight:600;
+}
 
-        .warning {
-            color: #9a6700;
-            font-weight: bold;
-        }
+select,input {
+    width:100%;
+    padding:13px 14px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:white;
+    color:var(--text);
+    outline:none;
+}
 
-        .footer {
-            color: #555;
-            font-size: 13px;
-            margin-top: 30px;
-        }
-    </style>
+select:focus,input:focus {
+    border-color:var(--green);
+    box-shadow:0 0 0 3px rgba(23,107,69,.1);
+}
+
+.language-select {
+    width:auto;
+    min-width:125px;
+    padding:9px 12px;
+}
+
+.hero {
+    min-height:470px;
+    padding:80px 7%;
+    display:flex;
+    align-items:center;
+    color:white;
+    background:
+        linear-gradient(90deg,rgba(9,45,29,.92),rgba(9,45,29,.52)),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+
+.hero-content { max-width:720px; }
+
+.eyebrow {
+    display:inline-block;
+    background:rgba(255,255,255,.15);
+    border:1px solid rgba(255,255,255,.25);
+    padding:7px 14px;
+    border-radius:30px;
+    font-size:13px;
+    margin-bottom:20px;
+}
+
+.hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(38px,6vw,66px);
+    line-height:1.12;
+    margin-bottom:20px;
+}
+
+.hero p {
+    max-width:580px;
+    font-size:17px;
+    color:#e5eee7;
+    margin-bottom:28px;
+}
+
+.btn {
+    border:none;
+    background:var(--green);
+    color:white;
+    padding:13px 21px;
+    border-radius:11px;
+    font-weight:700;
+    transition:.2s;
+}
+
+.btn:hover {
+    background:var(--dark);
+    transform:translateY(-1px);
+}
+
+.btn-orange {
+    background:var(--orange);
+    color:#35240c;
+}
+
+.btn-orange:hover { background:#e79a2c; }
+
+.btn:disabled {
+    opacity:.55;
+    cursor:not-allowed;
+    transform:none;
+}
+
+section {
+    padding:72px 7%;
+    scroll-margin-top:75px;
+}
+
+.section-heading {
+    text-align:center;
+    max-width:720px;
+    margin:0 auto 35px;
+}
+
+.section-heading h2 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(29px,4vw,42px);
+    color:var(--dark);
+    margin-bottom:9px;
+}
+
+.section-heading p { color:var(--muted); }
+
+.panel {
+    max-width:1050px;
+    margin:auto;
+    padding:30px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:22px;
+    box-shadow:var(--shadow);
+}
+
+.form-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:20px;
+}
+
+.field {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+.field label {
+    font-size:14px;
+    font-weight:700;
+}
+
+.field small { color:var(--muted); }
+
+.full { grid-column:1/-1; }
+
+.upload-box {
+    border:2px dashed #b8d2c0;
+    border-radius:16px;
+    background:#f7fbf7;
+    padding:28px;
+    text-align:center;
+}
+
+.upload-box input {
+    border:none;
+    background:transparent;
+    max-width:340px;
+    margin:10px auto 0;
+}
+
+.preview {
+    display:none;
+    width:min(100%,300px);
+    max-height:230px;
+    object-fit:contain;
+    margin:15px auto 0;
+    border-radius:13px;
+}
+
+.notice {
+    padding:14px 16px;
+    border-radius:12px;
+    background:#fff6df;
+    color:#76500c;
+    font-size:13px;
+    margin:18px 0;
+}
+
+.info {
+    padding:14px 16px;
+    border-radius:12px;
+    background:var(--light);
+    color:var(--dark);
+    font-size:13px;
+    margin-top:14px;
+}
+
+.result {
+    display:none;
+    margin-top:25px;
+    padding:25px;
+    border-radius:16px;
+    background:#f5faf5;
+    border:1px solid var(--border);
+}
+
+.result h3 {
+    color:var(--dark);
+    margin-bottom:15px;
+}
+
+.result-grid {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.result-item {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:14px;
+}
+
+.result-item small {
+    display:block;
+    color:var(--muted);
+    margin-bottom:5px;
+}
+
+.result-item strong {
+    color:var(--dark);
+    font-size:18px;
+}
+
+.result-block { margin-top:18px; }
+
+.result-block h4 {
+    margin-bottom:6px;
+    color:var(--green);
+}
+
+.result-block p {
+    color:var(--muted);
+    font-size:14px;
+}
+
+.severity-track {
+    height:10px;
+    background:#e2eae4;
+    border-radius:20px;
+    overflow:hidden;
+    margin-top:9px;
+}
+
+.severity-fill {
+    height:100%;
+    width:0;
+    background:var(--orange);
+    border-radius:20px;
+}
+
+.voice-panel {
+    margin-top:22px;
+    padding:20px;
+    background:#eaf5ed;
+    border:1px solid #cfe3d4;
+    border-radius:15px;
+}
+
+.voice-panel h4 {
+    color:var(--dark);
+    margin-bottom:7px;
+}
+
+.voice-panel p {
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:13px;
+}
+
+.voice-buttons {
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.voice-buttons button {
+    border:0;
+    border-radius:9px;
+    padding:10px 17px;
+    font-weight:700;
+}
+
+.listen-btn { background:var(--green);color:white; }
+.pause-btn { background:#f2a541;color:#35240c; }
+.resume-btn { background:#d9e9dc;color:var(--dark); }
+.stop-btn { background:#fbe4e2;color:#a32929; }
+
+.voice-buttons button:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+.voice-status {
+    margin-top:12px;
+    font-size:13px;
+    color:var(--green);
+    font-weight:600;
+}
+
+.process {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:15px;
+}
+
+.process-step {
+    text-align:center;
+    padding:22px 14px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:15px;
+}
+
+.process-number {
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    margin:0 auto 12px;
+    color:white;
+    background:var(--green);
+    font-weight:800;
+}
+
+.process-step h3 {
+    font-size:15px;
+    margin-bottom:5px;
+}
+
+.process-step p {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.tools-section { background:#f0f6ef; }
+
+.tool-panel {
+    max-width:850px;
+    margin:0 auto 25px;
+    padding:25px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+}
+
+.tool-panel h3 {
+    color:var(--dark);
+    margin-bottom:15px;
+}
+
+.tool-result {
+    margin-top:15px;
+    font-weight:700;
+    color:var(--green);
+}
+
+/* SIMPLE DOSE PRICE COMPARISON */
+
+.dose-price-results {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+.dose-price-card {
+    padding:18px;
+    border:1px solid var(--border);
+    border-radius:14px;
+    background:white;
+    overflow-wrap:anywhere;
+}
+
+.dose-price-card.lowest {
+    background:#e5f8e9;
+    border:2px solid #239b50;
+}
+
+.dose-price-card h4 {
+    color:var(--dark);
+    margin-bottom:8px;
+}
+
+.dose-price-card p {
+    color:var(--muted);
+    font-size:14px;
+    margin-top:5px;
+}
+
+.dose-price-amount {
+    font-size:24px;
+    font-weight:800;
+    color:var(--green);
+    margin-top:10px;
+}
+
+.lowest-label {
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:20px;
+    background:#c9f2d3;
+    color:#12633b;
+    font-size:11px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.dose-message {
+    margin-top:14px;
+    color:var(--green);
+    font-weight:600;
+}
+
+footer {
+    padding:35px 7%;
+    background:var(--dark);
+    color:white;
+    text-align:center;
+}
+
+footer p {
+    color:#d3e1d7;
+    font-size:13px;
+    margin-top:7px;
+}
+
+@media(max-width:760px) {
+    nav { flex-wrap:wrap; }
+
+    .nav-links {
+        order:3;
+        width:100%;
+        overflow-x:auto;
+        gap:15px;
+    }
+
+    .hero {
+        min-height:400px;
+        padding:60px 6%;
+    }
+
+    section { padding:55px 5%; }
+
+    .form-grid,.result-grid {
+        grid-template-columns:1fr;
+    }
+
+    .panel,.pesticide-panel { padding:20px; }
+}
+</style>
 </head>
 
 <body>
 
-    <h1>🌾 CropDoctor</h1>
-    <p>AI-Based Crop Disease Detection and Farmer Assistance</p>
+<nav>
+    <div class="brand">🌿 Crop<span>Doctor</span></div>
 
-
-    <!-- 1. AI CROP DISEASE DETECTION -->
-
-    <div class="box">
-
-        <h2>AI Crop Disease Detection</h2>
-
-        <p>Upload a tomato leaf image to identify possible disease.</p>
-
-        <input type="file" id="cropImage" accept="image/*">
-
-        <br><br>
-
-        <button onclick="detectDisease()">
-            Detect Disease
-        </button>
-
-        <h3 id="result" class="result"></h3>
-
-        <!-- NEW TREATMENT GUIDANCE SECTION -->
-
-        <div id="treatmentGuidance"></div>
-
+    <div class="nav-links">
+        <a href="#home" data-i18n="navHome">Home</a>
+        <a href="#detection" data-i18n="navDetection">Detection</a>
+        <a href="#tools" data-i18n="navTools">Farm Tools</a>
     </div>
 
+    <select class="language-select"
+            id="languageSelect"
+            onchange="changeLanguage(this.value)"
+            aria-label="Select language">
+        <option value="en">English</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="hi">हिन्दी</option>
+        <option value="te">తెలుగు</option>
+        <option value="ta">தமிழ்</option>
+        <option value="mr">मराठी</option>
+    </select>
+</nav>
 
-    <!-- 2. VILLAGE OUTBREAK RADAR -->
+<header class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow" data-i18n="heroTag">
+            SMART FARMING • HEALTHIER CROPS
+        </span>
 
-    <div class="box">
+        <h1 data-i18n="heroTitle">
+            Your crops deserve a doctor too.
+        </h1>
 
-        <h2>Village Outbreak Alert</h2>
-
-        <p>Village: Sample Village</p>
-
-        <input type="number" id="reports"
-               min="0" step="1"
-               placeholder="Enter disease reports">
-
-        <br><br>
-
-        <button onclick="checkOutbreak()">
-            Check Outbreak Risk
-        </button>
-
-        <h3 id="outbreakResult" class="result"></h3>
-
-        <p class="warning">
-            Demo alert based on entered report count.
+        <p data-i18n="heroText">
+            Identify possible crop problems, understand plant health and explore practical farming information in your language.
         </p>
 
+        <a href="#detection">
+            <button class="btn btn-orange" data-i18n="heroButton">
+                Start Disease Detection →
+            </button>
+        </a>
     </div>
+</header>
 
+<!-- DISEASE DETECTION -->
 
-    <!-- 3. WEATHER-BASED DISEASE FORECAST -->
-
-    <div class="box">
-
-        <h2>Weather-Based Disease Forecast</h2>
-
-        <input type="number" id="temperature"
-               placeholder="Temperature (°C)">
-
-        <br><br>
-
-        <input type="number" id="humidity"
-               min="0" max="100"
-               placeholder="Humidity (%)">
-
-        <br><br>
-
-        <input type="number" id="rainfall"
-               min="0"
-               placeholder="Rainfall (mm)">
-
-        <br><br>
-
-        <button onclick="checkWeather()">
-            Check Disease Risk
-        </button>
-
-        <h3 id="weatherResult" class="result"></h3>
-
-        <p class="warning">
-            Prototype risk estimate, not a verified disease forecast.
+<section id="detection">
+    <div class="section-heading">
+        <h2 data-i18n="detectTitle">Crop Disease Detection</h2>
+        <p data-i18n="detectText">
+            Select your crop, upload a leaf image and follow the detection process.
         </p>
-
     </div>
 
+    <div class="panel">
+        <form id="detectForm">
+            <div class="form-grid">
 
-    <!-- 4. SPRAY COST CALCULATOR -->
+                <div class="field full">
+                    <label for="cropSelect" data-i18n="selectCrop">
+                        1. Select your crop
+                    </label>
 
-    <div class="box">
+                    <select id="cropSelect" required>
+                        <option value="tomato">🍅 Tomato</option>
+                        <option value="potato">🥔 Potato</option>
+                        <option value="paddy">🌾 Paddy</option>
+                        <option value="cotton">🌿 Cotton</option>
+                        <option value="maize">🌽 Maize</option>
+                    </select>
 
-        <h2>Spray Cost Calculator</h2>
+                    <small id="cropStatus" class="info"></small>
+                </div>
 
-        <input type="number" id="area"
-               min="0.01" step="any"
-               placeholder="Land area in acres">
+                <div class="field full">
+                    <label for="leafImage" data-i18n="uploadLabel">
+                        2. Upload a clear leaf image
+                    </label>
 
-        <br><br>
+                    <div class="upload-box">
+                        <div style="font-size:38px">📸</div>
 
-        <input type="number" id="cost"
-               min="0" step="any"
-               placeholder="Estimated cost per acre">
+                        <strong data-i18n="uploadTitle">
+                            Give your crop a check-up!
+                        </strong>
 
-        <br><br>
+                        <p data-i18n="uploadText">
+                            Choose a clear image of the crop leaf.
+                        </p>
 
-        <button onclick="calculateCost()">
-            Calculate Cost
-        </button>
+                        <input type="file"
+                               id="leafImage"
+                               accept="image/png,image/jpeg,image/jpg"
+                               required>
 
-        <h3 id="total" class="result"></h3>
+                        <img id="imagePreview"
+                             class="preview"
+                             alt="Selected leaf preview">
+                    </div>
+                </div>
 
-        <p>Enter a cost supplied by your agricultural expert or product label.</p>
+                <div class="field full">
+                    <button type="submit"
+                            class="btn"
+                            id="detectButton"
+                            data-i18n="detectButton">
+                        🔍 Analyse Crop Image
+                    </button>
+                </div>
 
+            </div>
+        </form>
+
+        <div id="detectionMessage"
+             class="info"
+             role="status"
+             aria-live="polite">
+            Select a crop and upload its leaf image to begin.
+        </div>
+
+        <div class="notice" data-i18n="prototypeNotice">
+            Note: AI results are prototype predictions. Confirm important decisions with an agricultural expert.
+        </div>
+
+        <div class="result" id="detectionResult">
+
+            <h3 data-i18n="resultTitle">🌱 Detection Report</h3>
+
+            <div class="result-grid">
+
+                <div class="result-item">
+                    <small data-i18n="selectedCrop">Selected crop</small>
+                    <strong id="resultCrop">-</strong>
+                </div>
+
+                <div class="result-item">
+                    <small data-i18n="diseaseName">Predicted disease</small>
+                    <strong id="diseaseName">-</strong>
+                </div>
+
+                <div class="result-item">
+                    <small data-i18n="confidence">AI confidence</small>
+                    <strong id="confidenceValue">-</strong>
+                </div>
+
+                <div class="result-item">
+                    <small data-i18n="severity">Experimental visual estimate</small>
+                    <strong id="severityValue">-</strong>
+
+                    <div class="severity-track">
+                        <div class="severity-fill" id="severityFill"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="result-block">
+                <h4 data-i18n="descriptionTitle">What does this result mean?</h4>
+                <p id="diseaseDescription"></p>
+            </div>
+
+            <div class="result-block">
+                <h4 data-i18n="symptomsTitle">Common symptoms</h4>
+                <p id="symptoms"></p>
+            </div>
+
+            <div class="result-block">
+                <h4 data-i18n="spreadTitle">How it spreads</h4>
+                <p id="spread"></p>
+            </div>
+
+            <div class="result-block">
+                <h4 data-i18n="preventionTitle">Prevention measures</h4>
+                <p id="prevention"></p>
+            </div>
+
+            <div class="notice" id="expertWarning"></div>
+
+            <div class="voice-panel">
+                <h4 data-i18n="voiceTitle">🔊 Farmer Voice Assistant</h4>
+
+                <p data-i18n="voiceDescription">
+                    Listen to the disease explanation, symptoms, spread and prevention in your selected language.
+                </p>
+
+                <div class="voice-buttons">
+                    <button type="button" class="listen-btn" id="listenButton" data-i18n="listen">▶ Listen</button>
+                    <button type="button" class="pause-btn" id="pauseButton" data-i18n="pause">Ⅱ Pause</button>
+                    <button type="button" class="resume-btn" id="resumeButton" data-i18n="resume">▶ Resume</button>
+                    <button type="button" class="stop-btn" id="stopButton" data-i18n="stop">■ Stop</button>
+                </div>
+
+                <div class="voice-status"
+                     id="voiceStatus"
+                     aria-live="polite"></div>
+            </div>
+
+        </div>
     </div>
+</section>
 
+<!-- HOW IT WORKS -->
 
-    <!-- 5. CROP TREATMENT GUIDANCE -->
-
-    <div class="box">
-
-        <h2>🌱 Crop Treatment Guidance</h2>
-
-        <p>
-            Understand possible disease symptoms and safe
-            crop-management practices.
+<section>
+    <div class="section-heading">
+        <h2 data-i18n="processTitle">How CropDoctor Works</h2>
+        <p data-i18n="processText">
+            A simple process to understand possible crop problems.
         </p>
+    </div>
 
-        <div id="generalGuidance" class="treatment">
+    <div class="process">
 
-            <p>
-                Upload a tomato leaf image to receive
-                disease-related guidance here.
-            </p>
+        <div class="process-step">
+            <div class="process-number">1</div>
+            <h3 data-i18n="step1Title">Select Crop</h3>
+            <p data-i18n="step1Text">Choose the crop you want to check.</p>
+        </div>
+
+        <div class="process-step">
+            <div class="process-number">2</div>
+            <h3 data-i18n="step2Title">Upload Image</h3>
+            <p data-i18n="step2Text">Upload a clear leaf photograph.</p>
+        </div>
+
+        <div class="process-step">
+            <div class="process-number">3</div>
+            <h3 data-i18n="step3Title">Image Processing</h3>
+            <p data-i18n="step3Text">Prepare the image for AI analysis.</p>
+        </div>
+
+        <div class="process-step">
+            <div class="process-number">4</div>
+            <h3 data-i18n="step4Title">AI Analysis</h3>
+            <p data-i18n="step4Text">The available crop model analyses the image.</p>
+        </div>
+
+        <div class="process-step">
+            <div class="process-number">5</div>
+            <h3 data-i18n="step5Title">View Results</h3>
+            <p data-i18n="step5Text">See the prediction and available guidance.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- FARM TOOLS -->
+
+<section class="tools-section" id="tools">
+
+    <div class="section-heading">
+        <h2 data-i18n="toolsTitle">Smart Farming Tools</h2>
+        <p data-i18n="toolsText">
+            Simple tools to help you explore farm information.
+        </p>
+    </div>
+
+    <!-- WEATHER TOOL -->
+
+    <div class="tool-panel">
+        <h3>🌦️ <span data-i18n="weatherTitle">Weather Risk Estimator</span></h3>
+
+        <form id="weatherForm" class="form-grid">
+
+            <div class="field">
+                <label data-i18n="temperature">Temperature (°C)</label>
+                <input type="number" id="temperature" step="any" required>
+            </div>
+
+            <div class="field">
+                <label data-i18n="humidity">Humidity (%)</label>
+                <input type="number" id="humidity" min="0" max="100" required>
+            </div>
+
+            <div class="field">
+                <label data-i18n="rainfall">Rainfall (mm)</label>
+                <input type="number" id="rainfall" min="0" step="any" required>
+            </div>
+
+            <div class="field" style="justify-content:end">
+                <button class="btn" type="submit" data-i18n="checkWeather">
+                    Check Weather Risk
+                </button>
+            </div>
+
+        </form>
+
+        <div id="weatherResult" class="tool-result" aria-live="polite"></div>
+    </div>
+
+    <!-- VILLAGE OUTBREAK TOOL -->
+
+    <div class="tool-panel">
+        <h3>🏡 <span data-i18n="outbreakTitle">Village Outbreak Reports</span></h3>
+
+        <form id="outbreakForm" class="form-grid">
+
+            <div class="field">
+                <label data-i18n="reportsLabel">Number of submitted reports</label>
+                <input type="number" id="reports" min="0" step="1" required>
+            </div>
+
+            <div class="field" style="justify-content:end">
+                <button class="btn" type="submit" data-i18n="checkOutbreak">
+                    Estimate Village Risk
+                </button>
+            </div>
+
+        </form>
+
+        <div id="outbreakResult" class="tool-result" aria-live="polite"></div>
+
+        <small data-i18n="outbreakNote">
+            Prototype estimate based only on the number of submitted reports.
+        </small>
+    </div>
+
+    <!-- CROP INFORMATION TOOL -->
+
+    <div class="tool-panel">
+        <h3>🌱 <span data-i18n="cropInfoTitle">Crop Information</span></h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label data-i18n="selectCrop">Select crop</label>
+
+                <select id="infoCrop">
+                    <option value="tomato">Tomato</option>
+                    <option value="potato">Potato</option>
+                    <option value="paddy">Paddy</option>
+                    <option value="cotton">Cotton</option>
+                    <option value="maize">Maize</option>
+                </select>
+            </div>
+
+            <div class="field" style="justify-content:end">
+                <button class="btn"
+                        id="cropInfoButton"
+                        type="button"
+                        data-i18n="getCropInfo">
+                    Get Crop Information
+                </button>
+            </div>
 
         </div>
 
-        <p>
-            <a href="https://webapps.iihr.res.in/"
-               target="_blank" rel="noopener noreferrer">
-                Visit ICAR-IIHR Crop Management Portal
-            </a>
-        </p>
-
-        <p class="warning">
-            AI predictions are not confirmed diagnoses.
-            Consult an agricultural expert before choosing
-            any chemical or plant-protection product.
-        </p>
-
+        <div id="cropInfoResult" class="tool-result" aria-live="polite"></div>
     </div>
 
+    <!-- SPRAY COST TOOL -->
 
-    <div class="footer">
-        CropDoctor Prototype | AI for Smart Agriculture
+    <div class="tool-panel">
+        <h3>💰 <span data-i18n="sprayTitle">Spray Cost Estimator</span></h3>
+
+        <form id="sprayForm" class="form-grid">
+
+            <div class="field">
+                <label data-i18n="areaLabel">Farm area (acres)</label>
+                <input type="number" id="area" min="0.01" step="any" required>
+            </div>
+
+            <div class="field">
+                <label data-i18n="costLabel">Estimated cost per acre (₹)</label>
+                <input type="number" id="costPerAcre" min="0" step="any" required>
+            </div>
+
+            <div class="field full">
+                <button class="btn" type="submit" data-i18n="calculateCost">
+                    Calculate Estimated Cost
+                </button>
+            </div>
+
+        </form>
+
+        <div id="sprayResult" class="tool-result" aria-live="polite"></div>
     </div>
 
+    <!-- DOSE PRICE COMPARISON: kept inside the existing Farm Tools area -->
 
-    <script>
+    <div class="tool-panel">
+        <h3>🌿 Pesticide Dose Price Comparison</h3>
+        <p style="color:var(--muted);margin-bottom:20px">
+            Submit a dose price or compare prices entered by different owners.
+            The lowest submitted price is highlighted in green.
+        </p>
+
+        <h3>Submit Your Price</h3>
+        <form id="doseEntryForm" class="form-grid">
+            <div class="field">
+                <label for="doseOwnerName">Owner Name</label>
+                <input id="doseOwnerName" required maxlength="80" placeholder="Enter owner name">
+            </div>
+            <div class="field">
+                <label for="doseName">Dose Name</label>
+                <input id="doseName" required maxlength="100" placeholder="Enter pesticide / dose name">
+            </div>
+            <div class="field">
+                <label for="doseAmount">Amount (₹)</label>
+                <input id="doseAmount" type="number" min="0.01" max="10000000" step="0.01" required placeholder="Enter amount">
+            </div>
+            <div class="field" style="justify-content:end">
+                <button type="submit" class="btn" id="doseSubmitButton">Submit Price</button>
+            </div>
+        </form>
+
+        <div id="doseEntryMessage" class="dose-message" role="status" aria-live="polite"></div>
+
+        <hr style="margin:25px 0;border:0;border-top:1px solid var(--border)">
+
+        <h3>🔍 Compare Dose Prices</h3>
+        <form id="doseSearchForm" class="form-grid">
+            <div class="field">
+                <label for="doseSearchName">Dose Name</label>
+                <input id="doseSearchName" required maxlength="100" placeholder="Enter the exact dose name">
+            </div>
+            <div class="field" style="justify-content:end">
+                <button type="submit" class="btn" id="doseSearchButton">Compare Prices</button>
+            </div>
+        </form>
+
+        <div id="doseSearchMessage" class="dose-message" role="status" aria-live="polite"></div>
+        <div id="dosePriceResults" class="dose-price-results"></div>
+        <small style="display:block;margin-top:16px;color:var(--muted)">
+            Prices are submitted by users and are not independently verified. Compare the same product and pack details before making a purchase.
+        </small>
+    </div>
+
+</section>
+
+<footer>
+    <div class="brand" style="color:white">
+        🌿 Crop<span>Doctor</span>
+    </div>
+
+    <p data-i18n="footerText">
+        Growing healthier crops through accessible technology.
+    </p>
+
+    <p>
+        © 2026 CropDoctor •
+        <span data-i18n="footerPrototype">Student prototype project</span>
+    </p>
+</footer>
+
+<!-- PART 2 WILL CONTINUE HERE -->
+
+<script>
+
+// ==========================================
+// 1. LANGUAGE TRANSLATIONS
+// ==========================================
+
+const translations = {
+
+en: {
+    navHome:"Home",
+    navDetection:"Detection",
+    navTools:"Farm Tools",
+    heroTag:"SMART FARMING • HEALTHIER CROPS",
+    heroTitle:"Your crops deserve a doctor too.",
+    heroText:"Identify possible crop problems, understand plant health and explore practical farming information in your language.",
+    heroButton:"Start Disease Detection →",
+    detectTitle:"Crop Disease Detection",
+    detectText:"Select your crop, upload a leaf image and follow the detection process.",
+    selectCrop:"1. Select your crop",
+    uploadLabel:"2. Upload a clear leaf image",
+    uploadTitle:"Give your crop a check-up!",
+    uploadText:"Choose a clear image of the crop leaf.",
+    detectButton:"🔍 Analyse Crop Image",
+    prototypeNotice:"Note: AI results are prototype predictions. Confirm important decisions with an agricultural expert.",
+    resultTitle:"🌱 Detection Report",
+    selectedCrop:"Selected crop",
+    diseaseName:"Predicted disease",
+    confidence:"AI confidence",
+    severity:"Experimental visual estimate",
+    descriptionTitle:"What does this result mean?",
+    symptomsTitle:"Common symptoms",
+    spreadTitle:"How it spreads",
+    preventionTitle:"Prevention measures",
+    voiceTitle:"🔊 Farmer Voice Assistant",
+    voiceDescription:"Listen to the disease explanation, symptoms, spread and prevention in your selected language.",
+    listen:"▶ Listen",
+    pause:"Ⅱ Pause",
+    resume:"▶ Resume",
+    stop:"■ Stop",
+    processTitle:"How CropDoctor Works",
+    processText:"A simple process to understand possible crop problems.",
+    step1Title:"Select Crop",
+    step1Text:"Choose the crop you want to check.",
+    step2Title:"Upload Image",
+    step2Text:"Upload a clear leaf photograph.",
+    step3Title:"Image Processing",
+    step3Text:"Prepare the image for AI analysis.",
+    step4Title:"AI Analysis",
+    step4Text:"The available crop model analyses the image.",
+    step5Title:"View Results",
+    step5Text:"See the prediction and available guidance.",
+    toolsTitle:"Smart Farming Tools",
+    toolsText:"Simple tools to help you explore farm information.",
+    weatherTitle:"Weather Risk Estimator",
+    temperature:"Temperature (°C)",
+    humidity:"Humidity (%)",
+    rainfall:"Rainfall (mm)",
+    checkWeather:"Check Weather Risk",
+    outbreakTitle:"Village Outbreak Reports",
+    reportsLabel:"Number of submitted reports",
+    checkOutbreak:"Estimate Village Risk",
+    outbreakNote:"Prototype estimate based only on the number of submitted reports.",
+    cropInfoTitle:"Crop Information",
+    getCropInfo:"Get Crop Information",
+    sprayTitle:"Spray Cost Estimator",
+    areaLabel:"Farm area (acres)",
+    costLabel:"Estimated cost per acre (₹)",
+    calculateCost:"Calculate Estimated Cost",
+    footerText:"Growing healthier crops through accessible technology.",
+    footerPrototype:"Student prototype project"
+},
+
+kn: {
+    navHome:"ಮುಖಪುಟ",
+    navDetection:"ರೋಗ ಪತ್ತೆ",
+    navTools:"ಕೃಷಿ ಉಪಕರಣಗಳು",
+    heroTag:"ಸ್ಮಾರ್ಟ್ ಕೃಷಿ • ಆರೋಗ್ಯಕರ ಬೆಳೆಗಳು",
+    heroTitle:"ನಿಮ್ಮ ಬೆಳೆಗಳಿಗೂ ವೈದ್ಯರ ಅಗತ್ಯವಿದೆ.",
+    heroText:"ಬೆಳೆ ಸಮಸ್ಯೆಗಳನ್ನು ಗುರುತಿಸಿ, ಸಸ್ಯಗಳ ಆರೋಗ್ಯವನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಿ ಮತ್ತು ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಕೃಷಿ ಮಾಹಿತಿಯನ್ನು ಪಡೆಯಿರಿ.",
+    heroButton:"ರೋಗ ಪತ್ತೆ ಪ್ರಾರಂಭಿಸಿ →",
+    detectTitle:"ಬೆಳೆ ರೋಗ ಪತ್ತೆ",
+    detectText:"ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ ಮತ್ತು ಎಲೆಯ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+    selectCrop:"1. ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    uploadLabel:"2. ಎಲೆಯ ಸ್ಪಷ್ಟ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ",
+    uploadTitle:"ನಿಮ್ಮ ಬೆಳೆಯನ್ನು ಪರೀಕ್ಷಿಸಿ!",
+    uploadText:"ಬೆಳೆಯ ಎಲೆಯ ಸ್ಪಷ್ಟ ಚಿತ್ರವನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    detectButton:"🔍 ಬೆಳೆ ಚಿತ್ರವನ್ನು ಪರಿಶೀಲಿಸಿ",
+    prototypeNotice:"ಸೂಚನೆ: AI ಫಲಿತಾಂಶಗಳು ಮಾದರಿ ಯೋಜನೆಯ ಅಂದಾಜುಗಳಾಗಿವೆ. ಕೃಷಿ ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+    resultTitle:"🌱 ಪತ್ತೆ ವರದಿ",
+    selectedCrop:"ಆಯ್ಕೆ ಮಾಡಿದ ಬೆಳೆ",
+    diseaseName:"ಊಹಿಸಿದ ರೋಗ",
+    confidence:"AI ವಿಶ್ವಾಸಮಟ್ಟ",
+    severity:"ಪ್ರಾಯೋಗಿಕ ದೃಶ್ಯ ಅಂದಾಜು",
+    descriptionTitle:"ಈ ಫಲಿತಾಂಶದ ಅರ್ಥವೇನು?",
+    symptomsTitle:"ಸಾಮಾನ್ಯ ಲಕ್ಷಣಗಳು",
+    spreadTitle:"ರೋಗ ಹೇಗೆ ಹರಡುತ್ತದೆ?",
+    preventionTitle:"ತಡೆಗಟ್ಟುವ ಕ್ರಮಗಳು",
+    voiceTitle:"🔊 ರೈತರ ಧ್ವನಿ ಸಹಾಯಕ",
+    voiceDescription:"ನಿಮ್ಮ ಆಯ್ಕೆ ಮಾಡಿದ ಭಾಷೆಯಲ್ಲಿ ರೋಗದ ವಿವರಣೆಯನ್ನು ಕೇಳಿ.",
+    listen:"▶ ಕೇಳಿ",
+    pause:"Ⅱ ವಿರಾಮ",
+    resume:"▶ ಮುಂದುವರಿಸಿ",
+    stop:"■ ನಿಲ್ಲಿಸಿ",
+    processTitle:"CropDoctor ಹೇಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ?",
+    processText:"ಬೆಳೆ ಸಮಸ್ಯೆಗಳನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳುವ ಸರಳ ವಿಧಾನ.",
+    step1Title:"ಬೆಳೆ ಆಯ್ಕೆ",
+    step1Text:"ಪರಿಶೀಲಿಸಬೇಕಾದ ಬೆಳೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    step2Title:"ಚಿತ್ರ ಅಪ್‌ಲೋಡ್",
+    step2Text:"ಎಲೆಯ ಸ್ಪಷ್ಟ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+    step3Title:"ಚಿತ್ರ ಸಂಸ್ಕರಣೆ",
+    step3Text:"AI ವಿಶ್ಲೇಷಣೆಗೆ ಚಿತ್ರವನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತದೆ.",
+    step4Title:"AI ವಿಶ್ಲೇಷಣೆ",
+    step4Text:"ಲಭ್ಯವಿರುವ ಮಾದರಿ ಚಿತ್ರವನ್ನು ಪರಿಶೀಲಿಸುತ್ತದೆ.",
+    step5Title:"ಫಲಿತಾಂಶ",
+    step5Text:"ಫಲಿತಾಂಶ ಮತ್ತು ಸಲಹೆಗಳನ್ನು ನೋಡಿ.",
+    toolsTitle:"ಸ್ಮಾರ್ಟ್ ಕೃಷಿ ಉಪಕರಣಗಳು",
+    toolsText:"ಕೃಷಿ ಮಾಹಿತಿಗಾಗಿ ಸರಳ ಉಪಕರಣಗಳು.",
+    weatherTitle:"ಹವಾಮಾನ ಅಪಾಯ ಅಂದಾಜು",
+    temperature:"ತಾಪಮಾನ (°C)",
+    humidity:"ಆರ್ದ್ರತೆ (%)",
+    rainfall:"ಮಳೆ (mm)",
+    checkWeather:"ಹವಾಮಾನ ಅಪಾಯ ಪರಿಶೀಲಿಸಿ",
+    outbreakTitle:"ಗ್ರಾಮ ರೋಗ ವರದಿಗಳು",
+    reportsLabel:"ವರದಿಗಳ ಸಂಖ್ಯೆ",
+    checkOutbreak:"ಗ್ರಾಮದ ಅಪಾಯ ಅಂದಾಜು",
+    outbreakNote:"ವರದಿಗಳ ಸಂಖ್ಯೆಯನ್ನು ಆಧರಿಸಿದ ಮಾದರಿ ಅಂದಾಜು.",
+    cropInfoTitle:"ಬೆಳೆ ಮಾಹಿತಿ",
+    getCropInfo:"ಬೆಳೆ ಮಾಹಿತಿ ಪಡೆಯಿರಿ",
+    sprayTitle:"ಸಿಂಪಡಣೆ ವೆಚ್ಚ ಅಂದಾಜು",
+    areaLabel:"ಕೃಷಿ ಭೂಮಿ (ಎಕರೆ)",
+    costLabel:"ಪ್ರತಿ ಎಕರೆಗೆ ಅಂದಾಜು ವೆಚ್ಚ (₹)",
+    calculateCost:"ವೆಚ್ಚ ಲೆಕ್ಕ ಹಾಕಿ",
+    footerText:"ತಂತ್ರಜ್ಞಾನದ ಮೂಲಕ ಆರೋಗ್ಯಕರ ಬೆಳೆಗಳು.",
+    footerPrototype:"ವಿದ್ಯಾರ್ಥಿ ಮಾದರಿ ಯೋಜನೆ"
+},
+
+hi: {
+    navHome:"होम",
+    navDetection:"रोग पहचान",
+    navTools:"कृषि उपकरण",
+    heroTag:"स्मार्ट खेती • स्वस्थ फसलें",
+    heroTitle:"आपकी फसलों को भी डॉक्टर की जरूरत है।",
+    heroText:"फसल की संभावित समस्याओं को पहचानें और अपनी भाषा में खेती की जानकारी प्राप्त करें।",
+    heroButton:"रोग पहचान शुरू करें →",
+    detectTitle:"फसल रोग पहचान",
+    detectText:"फसल चुनें और पत्ती की तस्वीर अपलोड करें।",
+    selectCrop:"1. फसल चुनें",
+    uploadLabel:"2. पत्ती की साफ तस्वीर अपलोड करें",
+    uploadTitle:"अपनी फसल की जांच करें!",
+    uploadText:"पत्ती की साफ तस्वीर चुनें।",
+    detectButton:"🔍 फसल की तस्वीर जांचें",
+    prototypeNotice:"ध्यान दें: AI परिणाम केवल प्रोटोटाइप अनुमान हैं। कृषि विशेषज्ञ से सलाह लें।",
+    resultTitle:"🌱 पहचान रिपोर्ट",
+    selectedCrop:"चुनी गई फसल",
+    diseaseName:"अनुमानित रोग",
+    confidence:"AI विश्वास स्तर",
+    severity:"प्रयोगात्मक दृश्य अनुमान",
+    descriptionTitle:"इस परिणाम का क्या अर्थ है?",
+    symptomsTitle:"सामान्य लक्षण",
+    spreadTitle:"रोग कैसे फैलता है?",
+    preventionTitle:"बचाव के उपाय",
+    voiceTitle:"🔊 किसान वॉइस सहायक",
+    voiceDescription:"अपनी चुनी हुई भाषा में रोग की जानकारी सुनें।",
+    listen:"▶ सुनें",
+    pause:"Ⅱ रोकें",
+    resume:"▶ जारी रखें",
+    stop:"■ बंद करें",
+    processTitle:"CropDoctor कैसे काम करता है?",
+    processText:"फसल की संभावित समस्याओं को समझने की सरल प्रक्रिया।",
+    step1Title:"फसल चुनें",
+    step1Text:"अपनी फसल चुनें।",
+    step2Title:"तस्वीर अपलोड",
+    step2Text:"पत्ती की साफ तस्वीर अपलोड करें।",
+    step3Title:"चित्र प्रसंस्करण",
+    step3Text:"AI विश्लेषण के लिए तस्वीर तैयार होती है।",
+    step4Title:"AI विश्लेषण",
+    step4Text:"उपलब्ध मॉडल तस्वीर का विश्लेषण करता है।",
+    step5Title:"परिणाम देखें",
+    step5Text:"अनुमान और जानकारी देखें।",
+    toolsTitle:"स्मार्ट कृषि उपकरण",
+    toolsText:"खेती की जानकारी के लिए सरल उपकरण।",
+    weatherTitle:"मौसम जोखिम अनुमान",
+    temperature:"तापमान (°C)",
+    humidity:"नमी (%)",
+    rainfall:"वर्षा (mm)",
+    checkWeather:"मौसम जोखिम जांचें",
+    outbreakTitle:"गांव रोग रिपोर्ट",
+    reportsLabel:"रिपोर्ट की संख्या",
+    checkOutbreak:"गांव का जोखिम अनुमान",
+    outbreakNote:"रिपोर्ट की संख्या पर आधारित प्रोटोटाइप अनुमान।",
+    cropInfoTitle:"फसल की जानकारी",
+    getCropInfo:"फसल की जानकारी प्राप्त करें",
+    sprayTitle:"छिड़काव लागत अनुमान",
+    areaLabel:"कृषि भूमि (एकड़)",
+    costLabel:"प्रति एकड़ अनुमानित लागत (₹)",
+    calculateCost:"लागत की गणना करें",
+    footerText:"तकनीक से स्वस्थ फसलें।",
+    footerPrototype:"छात्र प्रोजेक्ट"
+},
+
+te: {
+    navHome:"హోమ్",
+    navDetection:"వ్యాధి గుర్తింపు",
+    navTools:"వ్యవసాయ సాధనాలు",
+    heroTag:"స్మార్ట్ వ్యవసాయం • ఆరోగ్యకరమైన పంటలు",
+    heroTitle:"మీ పంటలకు కూడా ఒక డాక్టర్ అవసరం.",
+    heroText:"పంట సమస్యలను గుర్తించండి మరియు మీ భాషలో వ్యవసాయ సమాచారాన్ని పొందండి.",
+    heroButton:"వ్యాధి గుర్తింపును ప్రారంభించండి →",
+    detectTitle:"పంట వ్యాధి గుర్తింపు",
+    detectText:"పంటను ఎంచుకుని ఆకుల చిత్రాన్ని అప్‌లోడ్ చేయండి.",
+    selectCrop:"1. పంటను ఎంచుకోండి",
+    uploadLabel:"2. స్పష్టమైన ఆకు చిత్రాన్ని అప్‌లోడ్ చేయండి",
+    uploadTitle:"మీ పంటను పరీక్షించండి!",
+    uploadText:"ఆకు యొక్క స్పష్టమైన చిత్రాన్ని ఎంచుకోండి.",
+    detectButton:"🔍 పంట చిత్రాన్ని విశ్లేషించండి",
+    prototypeNotice:"గమనిక: AI ఫలితాలు ప్రోటోటైప్ అంచనాలు మాత్రమే. వ్యవసాయ నిపుణుడిని సంప్రదించండి.",
+    resultTitle:"🌱 గుర్తింపు నివేదిక",
+    selectedCrop:"ఎంచుకున్న పంట",
+    diseaseName:"అంచనా వ్యాధి",
+    confidence:"AI విశ్వాస స్థాయి",
+    severity:"ప్రయోగాత్మక దృశ్య అంచనా",
+    descriptionTitle:"ఈ ఫలితం అర్థం ఏమిటి?",
+    symptomsTitle:"సాధారణ లక్షణాలు",
+    spreadTitle:"వ్యాధి ఎలా వ్యాపిస్తుంది?",
+    preventionTitle:"నివారణ చర్యలు",
+    voiceTitle:"🔊 రైతు వాయిస్ సహాయకుడు",
+    voiceDescription:"మీరు ఎంచుకున్న భాషలో వ్యాధి వివరాలను వినండి.",
+    listen:"▶ వినండి",
+    pause:"Ⅱ ఆపండి",
+    resume:"▶ కొనసాగించండి",
+    stop:"■ నిలిపివేయండి",
+    processTitle:"CropDoctor ఎలా పనిచేస్తుంది?",
+    processText:"పంట సమస్యలను అర్థం చేసుకునే సరళమైన విధానం.",
+    step1Title:"పంట ఎంపిక",
+    step1Text:"పంటను ఎంచుకోండి.",
+    step2Title:"చిత్రం అప్‌లోడ్",
+    step2Text:"ఆకు చిత్రాన్ని అప్‌లోడ్ చేయండి.",
+    step3Title:"చిత్ర ప్రాసెసింగ్",
+    step3Text:"AI విశ్లేషణకు చిత్రం సిద్ధమవుతుంది.",
+    step4Title:"AI విశ్లేషణ",
+    step4Text:"అందుబాటులో ఉన్న మోడల్ చిత్రాన్ని విశ్లేషిస్తుంది.",
+    step5Title:"ఫలితాలు చూడండి",
+    step5Text:"అంచనా మరియు సమాచారాన్ని చూడండి.",
+    toolsTitle:"స్మార్ట్ వ్యవసాయ సాధనాలు",
+    toolsText:"వ్యవసాయ సమాచారం కోసం సరళమైన సాధనాలు.",
+    weatherTitle:"వాతావరణ ప్రమాద అంచనా",
+    temperature:"ఉష్ణోగ్రత (°C)",
+    humidity:"తేమ (%)",
+    rainfall:"వర్షపాతం (mm)",
+    checkWeather:"వాతావరణ ప్రమాదాన్ని తనిఖీ చేయండి",
+    outbreakTitle:"గ్రామ వ్యాధి నివేదికలు",
+    reportsLabel:"నివేదికల సంఖ్య",
+    checkOutbreak:"గ్రామ ప్రమాదాన్ని అంచనా వేయండి",
+    outbreakNote:"నివేదికల సంఖ్య ఆధారంగా ప్రాథమిక అంచనా.",
+    cropInfoTitle:"పంట సమాచారం",
+    getCropInfo:"పంట సమాచారం పొందండి",
+    sprayTitle:"పిచికారీ ఖర్చు అంచనా",
+    areaLabel:"వ్యవసాయ భూమి (ఎకరాలు)",
+    costLabel:"ఎకరానికి అంచనా ఖర్చు (₹)",
+    calculateCost:"ఖర్చును లెక్కించండి",
+    footerText:"సాంకేతికతతో ఆరోగ్యకరమైన పంటలు.",
+    footerPrototype:"విద్యార్థి ప్రాజెక్ట్"
+},
+
+ta: {
+    navHome:"முகப்பு",
+    navDetection:"நோய் கண்டறிதல்",
+    navTools:"விவசாய கருவிகள்",
+    heroTag:"சிறந்த விவசாயம் • ஆரோக்கியமான பயிர்கள்",
+    heroTitle:"உங்கள் பயிர்களுக்கும் ஒரு மருத்துவர் தேவை.",
+    heroText:"பயிர் பிரச்சினைகளை கண்டறிந்து உங்கள் மொழியில் விவசாய தகவல்களைப் பெறுங்கள்.",
+    heroButton:"நோய் கண்டறிதலை தொடங்குங்கள் →",
+    detectTitle:"பயிர் நோய் கண்டறிதல்",
+    detectText:"பயிரைத் தேர்ந்தெடுத்து இலை படத்தை பதிவேற்றவும்.",
+    selectCrop:"1. பயிரைத் தேர்ந்தெடுக்கவும்",
+    uploadLabel:"2. தெளிவான இலை படத்தை பதிவேற்றவும்",
+    uploadTitle:"உங்கள் பயிரை பரிசோதிக்கவும்!",
+    uploadText:"தெளிவான இலை படத்தைத் தேர்ந்தெடுக்கவும்.",
+    detectButton:"🔍 பயிர் படத்தை ஆய்வு செய்யவும்",
+    prototypeNotice:"குறிப்பு: AI முடிவுகள் முன்மாதிரி கணிப்புகள் மட்டுமே. வேளாண் நிபுணரை அணுகவும்.",
+    resultTitle:"🌱 கண்டறிதல் அறிக்கை",
+    selectedCrop:"தேர்ந்தெடுத்த பயிர்",
+    diseaseName:"கணிக்கப்பட்ட நோய்",
+    confidence:"AI நம்பிக்கை அளவு",
+    severity:"சோதனை அடிப்படையிலான காட்சி மதிப்பீடு",
+    descriptionTitle:"இந்த முடிவின் பொருள் என்ன?",
+    symptomsTitle:"பொதுவான அறிகுறிகள்",
+    spreadTitle:"நோய் எவ்வாறு பரவுகிறது?",
+    preventionTitle:"தடுப்பு நடவடிக்கைகள்",
+    voiceTitle:"🔊 விவசாயி குரல் உதவியாளர்",
+    voiceDescription:"தேர்ந்தெடுத்த மொழியில் நோய் விளக்கத்தைக் கேளுங்கள்.",
+    listen:"▶ கேளுங்கள்",
+    pause:"Ⅱ இடைநிறுத்து",
+    resume:"▶ தொடரவும்",
+    stop:"■ நிறுத்து",
+    processTitle:"CropDoctor எவ்வாறு செயல்படுகிறது?",
+    processText:"பயிர் பிரச்சினைகளைப் புரிந்துகொள்ள எளிய செயல்முறை.",
+    step1Title:"பயிரைத் தேர்வு",
+    step1Text:"சரிபார்க்க வேண்டிய பயிரைத் தேர்வு செய்யவும்.",
+    step2Title:"படத்தை பதிவேற்று",
+    step2Text:"தெளிவான இலை படத்தை பதிவேற்றவும்.",
+    step3Title:"பட செயலாக்கம்",
+    step3Text:"AI ஆய்வுக்கு படம் தயாராகிறது.",
+    step4Title:"AI ஆய்வு",
+    step4Text:"கிடைக்கும் மாதிரி படத்தை ஆய்வு செய்கிறது.",
+    step5Title:"முடிவுகளைப் பார்க்கவும்",
+    step5Text:"கணிப்பையும் தகவலையும் பார்க்கவும்.",
+    toolsTitle:"சிறந்த விவசாய கருவிகள்",
+    toolsText:"விவசாய தகவலுக்கான எளிய கருவிகள்.",
+    weatherTitle:"வானிலை ஆபத்து மதிப்பீடு",
+    temperature:"வெப்பநிலை (°C)",
+    humidity:"ஈரப்பதம் (%)",
+    rainfall:"மழைப்பொழிவு (mm)",
+    checkWeather:"வானிலை ஆபத்தை சரிபார்க்கவும்",
+    outbreakTitle:"கிராம நோய் அறிக்கைகள்",
+    reportsLabel:"அறிக்கைகளின் எண்ணிக்கை",
+    checkOutbreak:"கிராம ஆபத்தை மதிப்பிடவும்",
+    outbreakNote:"அறிக்கைகளின் எண்ணிக்கையை அடிப்படையாகக் கொண்ட முன்மாதிரி மதிப்பீடு.",
+    cropInfoTitle:"பயிர் தகவல்",
+    getCropInfo:"பயிர் தகவலைப் பெறுங்கள்",
+    sprayTitle:"தெளிப்பு செலவு மதிப்பீடு",
+    areaLabel:"விவசாய நிலம் (ஏக்கர்)",
+    costLabel:"ஒரு ஏக்கருக்கான மதிப்பிடப்பட்ட செலவு (₹)",
+    calculateCost:"செலவைக் கணக்கிடுங்கள்",
+    footerText:"தொழில்நுட்பம் மூலம் ஆரோக்கியமான பயிர்கள்.",
+    footerPrototype:"மாணவர் முன்மாதிரி திட்டம்"
+},
+
+mr: {
+    navHome:"मुख्यपृष्ठ",
+    navDetection:"रोग ओळख",
+    navTools:"शेतीची साधने",
+    heroTag:"स्मार्ट शेती • निरोगी पिके",
+    heroTitle:"तुमच्या पिकांनाही डॉक्टरांची गरज आहे.",
+    heroText:"पिकांच्या समस्या ओळखा आणि तुमच्या भाषेत शेतीची माहिती मिळवा.",
+    heroButton:"रोग ओळख सुरू करा →",
+    detectTitle:"पीक रोग ओळख",
+    detectText:"पीक निवडा आणि पानाचा फोटो अपलोड करा.",
+    selectCrop:"1. पीक निवडा",
+    uploadLabel:"2. पानाचा स्पष्ट फोटो अपलोड करा",
+    uploadTitle:"तुमच्या पिकाची तपासणी करा!",
+    uploadText:"पानाचा स्पष्ट फोटो निवडा.",
+    detectButton:"🔍 पिकाचा फोटो तपासा",
+    prototypeNotice:"टीप: AI परिणाम हे प्रोटोटाइप अंदाज आहेत. कृषी तज्ज्ञांचा सल्ला घ्या.",
+    resultTitle:"🌱 ओळख अहवाल",
+    selectedCrop:"निवडलेले पीक",
+    diseaseName:"अंदाजित रोग",
+    confidence:"AI विश्वास पातळी",
+    severity:"प्रायोगिक दृश्य अंदाज",
+    descriptionTitle:"या निकालाचा अर्थ काय?",
+    symptomsTitle:"सामान्य लक्षणे",
+    spreadTitle:"रोग कसा पसरतो?",
+    preventionTitle:"प्रतिबंधक उपाय",
+    voiceTitle:"🔊 शेतकरी आवाज सहाय्यक",
+    voiceDescription:"निवडलेल्या भाषेत रोगाची माहिती ऐका.",
+    listen:"▶ ऐका",
+    pause:"Ⅱ थांबवा",
+    resume:"▶ पुढे चालू ठेवा",
+    stop:"■ बंद करा",
+    processTitle:"CropDoctor कसे कार्य करते?",
+    processText:"पिकांच्या समस्या समजून घेण्याची सोपी प्रक्रिया.",
+    step1Title:"पीक निवडा",
+    step1Text:"तपासायचे पीक निवडा.",
+    step2Title:"फोटो अपलोड",
+    step2Text:"पानाचा स्पष्ट फोटो अपलोड करा.",
+    step3Title:"प्रतिमा प्रक्रिया",
+    step3Text:"AI विश्लेषणासाठी फोटो तयार होतो.",
+    step4Title:"AI विश्लेषण",
+    step4Text:"उपलब्ध मॉडेल फोटोचे विश्लेषण करते.",
+    step5Title:"निकाल पहा",
+    step5Text:"अंदाज आणि माहिती पहा.",
+    toolsTitle:"स्मार्ट शेती साधने",
+    toolsText:"शेतीच्या माहितीसाठी सोपी साधने.",
+    weatherTitle:"हवामान जोखीम अंदाज",
+    temperature:"तापमान (°C)",
+    humidity:"आर्द्रता (%)",
+    rainfall:"पाऊस (mm)",
+    checkWeather:"हवामान जोखीम तपासा",
+    outbreakTitle:"गावातील रोग अहवाल",
+    reportsLabel:"अहवालांची संख्या",
+    checkOutbreak:"गावातील जोखीम अंदाज",
+    outbreakNote:"अहवालांच्या संख्येवर आधारित प्रोटोटाइप अंदाज.",
+    cropInfoTitle:"पीक माहिती",
+    getCropInfo:"पीक माहिती मिळवा",
+    sprayTitle:"फवारणी खर्च अंदाज",
+    areaLabel:"शेती क्षेत्र (एकर)",
+    costLabel:"प्रति एकर अंदाजित खर्च (₹)",
+    calculateCost:"खर्च मोजा",
+    footerText:"तंत्रज्ञानातून निरोगी पिके.",
+    footerPrototype:"विद्यार्थी प्रोटोटाइप प्रकल्प"
+}
+
+};
 
 
-        // 1. AI CROP DISEASE DETECTION
+// ==========================================
+// 2. DISEASE GUIDANCE FOR 10 TOMATO CLASSES
+// ==========================================
 
-        async function detectDisease() {
+const diseaseGuidance = {
 
-            const file =
-                document.getElementById("cropImage").files[0];
+"Bacterial Spot": {
+en:"Bacterial Spot. Description: A bacterial disease that affects tomato leaves and fruits. Symptoms: Small dark spots, sometimes surrounded by yellow areas. Spread: It can spread through splashing water, infected plant material and contaminated tools. Prevention: Use healthy seedlings, avoid working with wet plants, remove infected plant material and follow locally approved agricultural advice.",
+kn:"ಬ್ಯಾಕ್ಟೀರಿಯಲ್ ಸ್ಪಾಟ್. ವಿವರಣೆ: ಇದು ಟೊಮೆಟೊ ಎಲೆ ಮತ್ತು ಹಣ್ಣುಗಳಿಗೆ ಹಾನಿ ಮಾಡುವ ಬ್ಯಾಕ್ಟೀರಿಯಾ ರೋಗ. ಲಕ್ಷಣಗಳು: ಎಲೆಗಳ ಮೇಲೆ ಸಣ್ಣ ಕಪ್ಪು ಕಲೆಗಳು ಕಾಣಿಸಿಕೊಳ್ಳುತ್ತವೆ. ಹರಡುವಿಕೆ: ನೀರಿನ ಹನಿಗಳು, ಸೋಂಕಿತ ಸಸ್ಯ ಭಾಗಗಳು ಮತ್ತು ಉಪಕರಣಗಳ ಮೂಲಕ ಹರಡಬಹುದು. ತಡೆಗಟ್ಟುವಿಕೆ: ಆರೋಗ್ಯಕರ ಸಸಿಗಳನ್ನು ಬಳಸಿ, ಒದ್ದೆಯಾದ ಗಿಡಗಳನ್ನು ಮುಟ್ಟುವುದನ್ನು ತಪ್ಪಿಸಿ ಮತ್ತು ಸೋಂಕಿತ ಭಾಗಗಳನ್ನು ತೆಗೆದುಹಾಕಿ.",
+hi:"बैक्टीरियल स्पॉट। विवरण: यह बैक्टीरिया से होने वाला रोग है जो टमाटर की पत्तियों और फलों को प्रभावित करता है। लक्षण: पत्तियों पर छोटे गहरे धब्बे दिखाई देते हैं। फैलाव: पानी की छींटों, संक्रमित पौधों और दूषित औजारों से फैल सकता है। बचाव: स्वस्थ पौधे लगाएं, गीले पौधों को छूने से बचें और संक्रमित हिस्सों को हटाएं।",
+te:"బాక్టీరియల్ స్పాట్. వివరణ: ఇది టమాటా ఆకులు మరియు పండ్లను ప్రభావితం చేసే బ్యాక్టీరియా వ్యాధి. లక్షణాలు: ఆకులపై చిన్న నల్ల మచ్చలు కనిపిస్తాయి. వ్యాప్తి: నీటి చినుకులు, సోకిన మొక్కల భాగాలు మరియు కలుషితమైన పనిముట్ల ద్వారా వ్యాపించవచ్చు. నివారణ: ఆరోగ్యకరమైన మొక్కలను ఉపయోగించండి, తడి మొక్కలను తాకకుండా ఉండండి మరియు సోకిన భాగాలను తొలగించండి.",
+ta:"பாக்டீரியல் ஸ்பாட். விளக்கம்: தக்காளி இலைகள் மற்றும் பழங்களை பாதிக்கும் பாக்டீரியா நோய். அறிகுறிகள்: இலைகளில் சிறிய கருமையான புள்ளிகள் தோன்றும். பரவல்: நீர் தெறிப்பு, பாதிக்கப்பட்ட தாவரங்கள் மற்றும் கருவிகள் மூலம் பரவலாம். தடுப்பு: ஆரோக்கியமான நாற்றுகளைப் பயன்படுத்தவும், ஈரமான செடிகளைத் தொடுவதைத் தவிர்க்கவும், பாதிக்கப்பட்ட பகுதிகளை அகற்றவும்.",
+mr:"बॅक्टेरियल स्पॉट. वर्णन: हा जीवाणूमुळे होणारा रोग असून टोमॅटोची पाने आणि फळांवर परिणाम करतो. लक्षणे: पानांवर लहान काळे डाग दिसतात. प्रसार: पाण्याचे थेंब, संक्रमित झाडांचे भाग आणि दूषित साधनांमुळे पसरू शकतो. प्रतिबंध: निरोगी रोपे वापरा, ओल्या झाडांना हात लावणे टाळा आणि संक्रमित भाग काढून टाका."
+},
 
-            if (!file) {
-                alert("Please upload a crop image.");
-                return;
-            }
+"Early Blight": {
+en:"Early Blight. Description: A fungal disease commonly affecting tomato leaves. Symptoms: Brown circular spots with ring-like patterns, often on older leaves. Spread: Spores can spread through wind, rain splash and infected plant debris. Prevention: Remove affected leaves, keep suitable spacing between plants, avoid overhead watering and follow local agricultural guidance.",
+kn:"ಅರ್ಲಿ ಬ್ಲೈಟ್. ವಿವರಣೆ: ಇದು ಟೊಮೆಟೊ ಎಲೆಗಳಿಗೆ ತಗಲುವ ಶಿಲೀಂಧ್ರ ರೋಗ. ಲಕ್ಷಣಗಳು: ಹಳೆಯ ಎಲೆಗಳಲ್ಲಿ ವೃತ್ತಾಕಾರದ ಕಂದು ಕಲೆಗಳು ಕಾಣುತ್ತವೆ. ಹರಡುವಿಕೆ: ಗಾಳಿ, ಮಳೆಯ ಹನಿಗಳು ಮತ್ತು ಸೋಂಕಿತ ಸಸ್ಯ ಅವಶೇಷಗಳ ಮೂಲಕ ಹರಡಬಹುದು. ತಡೆಗಟ್ಟುವಿಕೆ: ಸೋಂಕಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ, ಗಿಡಗಳ ನಡುವೆ ಸರಿಯಾದ ಅಂತರವಿಡಿ ಮತ್ತು ಎಲೆಗಳ ಮೇಲೆ ನೀರು ಸಿಂಪಡಿಸುವುದನ್ನು ತಪ್ಪಿಸಿ.",
+hi:"अर्ली ब्लाइट। विवरण: यह टमाटर में होने वाला फफूंद रोग है। लक्षण: पुरानी पत्तियों पर गोल भूरे धब्बे और छल्ले जैसे निशान दिखाई देते हैं। फैलाव: हवा, बारिश की बूंदों और संक्रमित पौधों के अवशेषों से फैल सकता है। बचाव: प्रभावित पत्तियां हटाएं, पौधों में उचित दूरी रखें और पत्तियों पर पानी डालने से बचें।",
+te:"ఎర్లీ బ్లైట్. వివరణ: ఇది టమాటా ఆకులను ప్రభావితం చేసే శిలీంధ్ర వ్యాధి. లక్షణాలు: పాత ఆకులపై గుండ్రని గోధుమ రంగు మచ్చలు కనిపిస్తాయి. వ్యాప్తి: గాలి, వర్షపు నీటి చినుకులు మరియు సోకిన మొక్కల అవశేషాల ద్వారా వ్యాపించవచ్చు. నివారణ: సోకిన ఆకులను తొలగించండి, మొక్కల మధ్య తగినంత దూరం ఉంచండి.",
+ta:"ஆரம்ப இலை கருகல். விளக்கம்: தக்காளியில் ஏற்படும் பூஞ்சை நோய். அறிகுறிகள்: பழைய இலைகளில் வட்டமான பழுப்பு நிற புள்ளிகள் தோன்றும். பரவல்: காற்று, மழைத்துளிகள் மற்றும் பாதிக்கப்பட்ட தாவர கழிவுகள் மூலம் பரவலாம். தடுப்பு: பாதிக்கப்பட்ட இலைகளை அகற்றவும், செடிகளுக்கு இடையில் போதிய இடைவெளி வைக்கவும்.",
+mr:"अर्ली ब्लाइट. वर्णन: टोमॅटोवर होणारा बुरशीजन्य रोग. लक्षणे: जुन्या पानांवर गोल तपकिरी डाग दिसतात. प्रसार: वारा, पावसाचे थेंब आणि संक्रमित झाडांच्या अवशेषांमुळे पसरू शकतो. प्रतिबंध: बाधित पाने काढा आणि झाडांमध्ये योग्य अंतर ठेवा."
+},
 
-            document.getElementById("result").innerText =
-                "Analyzing image...";
+"Late Blight": {
+en:"Late Blight. Description: A serious disease caused by a fungus-like organism that can affect leaves, stems and fruits. Symptoms: Irregular dark water-soaked patches that may expand quickly. Spread: It can spread in cool, humid conditions through wind and water. Prevention: Monitor plants regularly, avoid prolonged leaf wetness, remove affected plant material and seek local expert advice.",
+kn:"ಲೇಟ್ ಬ್ಲೈಟ್. ವಿವರಣೆ: ಇದು ಎಲೆ, ಕಾಂಡ ಮತ್ತು ಹಣ್ಣುಗಳಿಗೆ ಹಾನಿ ಮಾಡುವ ಗಂಭೀರ ರೋಗ. ಲಕ್ಷಣಗಳು: ಎಲೆಗಳ ಮೇಲೆ ಅನಿಯಮಿತ ಕಪ್ಪು ನೀರಿನ ಕಲೆಗಳು ಕಾಣುತ್ತವೆ. ಹರಡುವಿಕೆ: ತಂಪಾದ ಮತ್ತು ತೇವಾಂಶದ ವಾತಾವರಣದಲ್ಲಿ ಗಾಳಿ ಮತ್ತು ನೀರಿನ ಮೂಲಕ ಹರಡಬಹುದು. ತಡೆಗಟ್ಟುವಿಕೆ: ಗಿಡಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ, ಸೋಂಕಿತ ಭಾಗಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತು ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+hi:"लेट ब्लाइट। विवरण: यह एक गंभीर रोग है जो पत्तियों, तनों और फलों को प्रभावित कर सकता है। लक्षण: पत्तियों पर अनियमित गहरे पानी जैसे धब्बे दिखाई देते हैं। फैलाव: ठंडे और नम मौसम में हवा और पानी से फैल सकता है। बचाव: पौधों की नियमित जांच करें, प्रभावित भाग हटाएं और विशेषज्ञ से सलाह लें।",
+te:"లేట్ బ్లైట్. వివరణ: ఇది ఆకులు, కాండం మరియు పండ్లను ప్రభావితం చేసే తీవ్రమైన వ్యాధి. లక్షణాలు: ఆకులపై క్రమం లేని నల్లటి నీటి మచ్చలు కనిపిస్తాయి. వ్యాప్తి: చల్లని తేమ వాతావరణంలో గాలి మరియు నీటి ద్వారా వ్యాపించవచ్చు. నివారణ: మొక్కలను తరచుగా పరిశీలించండి, సోకిన భాగాలను తొలగించండి మరియు నిపుణుల సలహా తీసుకోండి.",
+ta:"தாமத இலை கருகல். விளக்கம்: இலைகள், தண்டுகள் மற்றும் பழங்களை பாதிக்கும் தீவிர நோய். அறிகுறிகள்: இலைகளில் ஒழுங்கற்ற கருமையான நீர் போன்ற புள்ளிகள் தோன்றும். பரவல்: குளிர்ந்த ஈரமான சூழலில் காற்று மற்றும் நீர் மூலம் பரவலாம். தடுப்பு: செடிகளை அடிக்கடி கண்காணித்து பாதிக்கப்பட்ட பகுதிகளை அகற்றி நிபுணர் ஆலோசனை பெறவும்.",
+mr:"लेट ब्लाइट. वर्णन: पाने, खोड आणि फळांवर परिणाम करणारा गंभीर रोग. लक्षणे: पानांवर अनियमित काळसर पाणचट डाग दिसतात. प्रसार: थंड आणि दमट हवामानात वारा व पाण्याद्वारे पसरू शकतो. प्रतिबंध: झाडांची नियमित तपासणी करा, बाधित भाग काढा आणि तज्ज्ञांचा सल्ला घ्या."
+},
 
-            document.getElementById("treatmentGuidance").innerHTML = "";
+"Leaf Mold": {
+en:"Leaf Mold. Description: A fungal disease that mainly affects tomato leaves in humid conditions. Symptoms: Pale yellow patches on the upper leaf surface and olive-green growth underneath. Spread: Spores spread through air and contact in humid environments. Prevention: Improve airflow, avoid overcrowding, reduce prolonged leaf moisture and remove affected leaves.",
+kn:"ಲೀಫ್ ಮೋಲ್ಡ್. ವಿವರಣೆ: ತೇವಾಂಶ ಹೆಚ್ಚಿರುವಾಗ ಟೊಮೆಟೊ ಎಲೆಗಳಿಗೆ ತಗಲುವ ಶಿಲೀಂಧ್ರ ರೋಗ. ಲಕ್ಷಣಗಳು: ಎಲೆಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಹಳದಿ ಕಲೆಗಳು ಮತ್ತು ಕೆಳಭಾಗದಲ್ಲಿ ಹಸಿರು ಮಚ್ಚೆಗಳು ಕಾಣುತ್ತವೆ. ಹರಡುವಿಕೆ: ಗಾಳಿ ಮತ್ತು ತೇವಾಂಶದ ಮೂಲಕ ಹರಡಬಹುದು. ತಡೆಗಟ್ಟುವಿಕೆ: ಗಿಡಗಳ ನಡುವೆ ಗಾಳಿಯ ಹರಿವಿಗೆ ಅವಕಾಶ ನೀಡಿ ಮತ್ತು ಸೋಂಕಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ.",
+hi:"लीफ मोल्ड। विवरण: यह अधिक नमी में टमाटर की पत्तियों को प्रभावित करने वाला फफूंद रोग है। लक्षण: पत्तियों के ऊपर पीले धब्बे और नीचे जैतूनी हरे रंग की परत दिखाई दे सकती है। फैलाव: हवा और अधिक नमी से फैल सकता है। बचाव: हवा का अच्छा प्रवाह रखें और संक्रमित पत्तियां हटाएं।",
+te:"లీఫ్ మోల్డ్. వివరణ: అధిక తేమలో టమాటా ఆకులను ప్రభావితం చేసే శిలీంధ్ర వ్యాధి. లక్షణాలు: ఆకుల పైభాగంలో పసుపు మచ్చలు, కింద భాగంలో ఆకుపచ్చ పొర కనిపించవచ్చు. వ్యాప్తి: గాలి మరియు అధిక తేమ ద్వారా వ్యాపించవచ్చు. నివారణ: గాలి ప్రసరణ మెరుగుపరచండి మరియు సోకిన ఆకులను తొలగించండి.",
+ta:"இலை பூஞ்சை. விளக்கம்: அதிக ஈரப்பதத்தில் தக்காளி இலைகளை பாதிக்கும் பூஞ்சை நோய். அறிகுறிகள்: இலை மேற்புறத்தில் மஞ்சள் புள்ளிகளும் கீழ்ப்புறத்தில் பச்சை படலமும் தோன்றலாம். பரவல்: காற்று மற்றும் ஈரப்பதம் மூலம் பரவலாம். தடுப்பு: காற்றோட்டத்தை மேம்படுத்தி பாதிக்கப்பட்ட இலைகளை அகற்றவும்.",
+mr:"लीफ मोल्ड. वर्णन: जास्त आर्द्रतेमध्ये टोमॅटोच्या पानांवर होणारा बुरशीजन्य रोग. लक्षणे: पानांच्या वरच्या बाजूला पिवळे डाग आणि खालच्या बाजूला हिरवट थर दिसू शकतो. प्रसार: हवा आणि दमट वातावरणामुळे पसरू शकतो. प्रतिबंध: हवा खेळती ठेवा आणि बाधित पाने काढा."
+},
 
-            const formData = new FormData();
-            formData.append("image", file);
+"Septoria Leaf Spot": {
+en:"Septoria Leaf Spot. Description: A fungal disease that affects tomato leaves. Symptoms: Numerous small circular spots with dark borders, often starting on lower leaves. Spread: Spores spread through splashing water and infected plant debris. Prevention: Remove affected leaves, avoid wetting foliage, keep plants spaced and clear crop debris.",
+kn:"ಸೆಪ್ಟೋರಿಯಾ ಲೀಫ್ ಸ್ಪಾಟ್. ವಿವರಣೆ: ಟೊಮೆಟೊ ಎಲೆಗಳಿಗೆ ತಗಲುವ ಶಿಲೀಂಧ್ರ ರೋಗ. ಲಕ್ಷಣಗಳು: ಎಲೆಗಳ ಮೇಲೆ ಕಪ್ಪು ಅಂಚಿನ ಸಣ್ಣ ವೃತ್ತಾಕಾರದ ಕಲೆಗಳು ಕಾಣುತ್ತವೆ. ಹರಡುವಿಕೆ: ನೀರಿನ ಹನಿಗಳು ಮತ್ತು ಸಸ್ಯ ಅವಶೇಷಗಳಿಂದ ಹರಡಬಹುದು. ತಡೆಗಟ್ಟುವಿಕೆ: ಸೋಂಕಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತು ಗಿಡಗಳ ನಡುವೆ ಅಂತರವಿಡಿ.",
+hi:"सेप्टोरिया लीफ स्पॉट। विवरण: यह टमाटर की पत्तियों को प्रभावित करने वाला फफूंद रोग है। लक्षण: पत्तियों पर गहरे किनारों वाले छोटे गोल धब्बे दिखाई देते हैं। फैलाव: पानी की छींटों और संक्रमित पौधों के अवशेषों से फैल सकता है। बचाव: संक्रमित पत्तियां हटाएं और पौधों में उचित दूरी रखें।",
+te:"సెప్టోరియా లీఫ్ స్పాట్. వివరణ: ఇది టమాటా ఆకులను ప్రభావితం చేసే శిలీంధ్ర వ్యాధి. లక్షణాలు: ఆకులపై నల్లటి అంచులతో చిన్న గుండ్రని మచ్చలు కనిపిస్తాయి. వ్యాప్తి: నీటి చినుకులు మరియు మొక్కల అవశేషాల ద్వారా వ్యాపించవచ్చు. నివారణ: సోకిన ఆకులను తొలగించి మొక్కల మధ్య దూరం ఉంచండి.",
+ta:"செப்டோரியா இலைப்புள்ளி. விளக்கம்: தக்காளி இலைகளை பாதிக்கும் பூஞ்சை நோய். அறிகுறிகள்: இலைகளில் கருமையான விளிம்புகளுடன் சிறிய வட்ட புள்ளிகள் தோன்றும். பரவல்: நீர் தெறிப்பு மற்றும் தாவர கழிவுகள் மூலம் பரவலாம். தடுப்பு: பாதிக்கப்பட்ட இலைகளை அகற்றி செடிகளுக்கு இடைவெளி வைக்கவும்.",
+mr:"सेप्टोरिया लीफ स्पॉट. वर्णन: टोमॅटोच्या पानांवर होणारा बुरशीजन्य रोग. लक्षणे: पानांवर काळ्या कडा असलेले लहान गोल डाग दिसतात. प्रसार: पाण्याचे थेंब आणि संक्रमित अवशेषांमुळे पसरू शकतो. प्रतिबंध: बाधित पाने काढा आणि झाडांमध्ये योग्य अंतर ठेवा."
+},
 
-            try {
+"Spider Mites": {
+en:"Spider Mites. Description: Tiny pests that feed on plant cells, especially in hot and dry conditions. Symptoms: Fine pale speckles, leaf discoloration and sometimes delicate webbing. Spread: Mites can move between nearby plants and may be carried on plant material. Prevention: Inspect the undersides of leaves, maintain plant health and seek expert advice if infestation is suspected.",
+kn:"ಸ್ಪೈಡರ್ ಮೈಟ್ಸ್. ವಿವರಣೆ: ಬಿಸಿ ಮತ್ತು ಒಣ ವಾತಾವರಣದಲ್ಲಿ ಎಲೆಗಳಿಗೆ ಹಾನಿ ಮಾಡುವ ಸಣ್ಣ ಕೀಟಗಳು. ಲಕ್ಷಣಗಳು: ಎಲೆಗಳ ಮೇಲೆ ಸಣ್ಣ ಬಿಳಿ ಕಲೆಗಳು ಮತ್ತು ಬಣ್ಣ ಬದಲಾವಣೆ ಕಾಣಬಹುದು. ಹರಡುವಿಕೆ: ಹತ್ತಿರದ ಗಿಡಗಳಿಗೆ ಹರಡಬಹುದು. ತಡೆಗಟ್ಟುವಿಕೆ: ಎಲೆಗಳ ಕೆಳಭಾಗವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತು ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+hi:"स्पाइडर माइट्स। विवरण: ये छोटे कीट गर्म और शुष्क मौसम में पौधों को नुकसान पहुंचा सकते हैं। लक्षण: पत्तियों पर छोटे हल्के धब्बे और रंग बदलना दिखाई देता है। फैलाव: ये पास के पौधों में फैल सकते हैं। बचाव: पत्तियों के नीचे की जांच करें और विशेषज्ञ से सलाह लें।",
+te:"స్పైడర్ మైట్స్. వివరణ: వేడి మరియు పొడి వాతావరణంలో మొక్కలకు హాని చేసే చిన్న పురుగులు. లక్షణాలు: ఆకులపై చిన్న తెల్లటి మచ్చలు మరియు రంగు మార్పు కనిపించవచ్చు. వ్యాప్తి: సమీప మొక్కలకు వ్యాపించవచ్చు. నివారణ: ఆకుల కింది భాగాన్ని పరిశీలించండి మరియు నిపుణుల సలహా తీసుకోండి.",
+ta:"சிலந்திப் பூச்சிகள். விளக்கம்: வெப்பமான வறண்ட சூழலில் தாவரங்களுக்கு சேதம் ஏற்படுத்தும் சிறிய பூச்சிகள். அறிகுறிகள்: இலைகளில் சிறிய வெளிர் புள்ளிகள் மற்றும் நிறமாற்றம் தோன்றும். பரவல்: அருகிலுள்ள செடிகளுக்கு பரவலாம். தடுப்பு: இலைகளின் கீழ்புறத்தை ஆய்வு செய்து நிபுணர் ஆலோசனை பெறவும்.",
+mr:"स्पायडर माइट्स. वर्णन: उष्ण आणि कोरड्या वातावरणात झाडांना हानी करणारे लहान कीटक. लक्षणे: पानांवर लहान फिकट डाग आणि रंग बदल दिसतो. प्रसार: जवळच्या झाडांमध्ये पसरू शकतात. प्रतिबंध: पानांच्या खालच्या बाजूची तपासणी करा आणि तज्ज्ञांचा सल्ला घ्या."
+},
 
-                const response = await fetch("/detect", {
-                    method: "POST",
-                    body: formData
-                });
+"Target Spot": {
+en:"Target Spot. Description: A fungal disease that can affect tomato leaves and fruits. Symptoms: Brown circular lesions that may show concentric rings. Spread: Spores can spread through air, water splash and infected debris. Prevention: Remove affected leaves, improve airflow and avoid prolonged leaf wetness.",
+kn:"ಟಾರ್ಗೆಟ್ ಸ್ಪಾಟ್. ವಿವರಣೆ: ಟೊಮೆಟೊ ಎಲೆ ಮತ್ತು ಹಣ್ಣುಗಳಿಗೆ ತಗಲುವ ಶಿಲೀಂಧ್ರ ರೋಗ. ಲಕ್ಷಣಗಳು: ವೃತ್ತಾಕಾರದ ಕಂದು ಕಲೆಗಳು ಮತ್ತು ಉಂಗುರದಂತಹ ಗುರುತುಗಳು ಕಾಣಬಹುದು. ಹರಡುವಿಕೆ: ಗಾಳಿ, ನೀರು ಮತ್ತು ಸೋಂಕಿತ ಅವಶೇಷಗಳಿಂದ ಹರಡಬಹುದು. ತಡೆಗಟ್ಟುವಿಕೆ: ಸೋಂಕಿತ ಎಲೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಮತ್ತು ಗಾಳಿಯ ಹರಿವನ್ನು ಉತ್ತಮಗೊಳಿಸಿ.",
+hi:"टारगेट स्पॉट। विवरण: यह टमाटर की पत्तियों और फलों को प्रभावित करने वाला फफूंद रोग है। लक्षण: गोल भूरे धब्बों में छल्ले जैसे निशान दिखाई दे सकते हैं। फैलाव: हवा, पानी और संक्रमित अवशेषों से फैल सकता है। बचाव: प्रभावित पत्तियां हटाएं और हवा का अच्छा प्रवाह रखें।",
+te:"టార్గెట్ స్పాట్. వివరణ: ఇది టమాటా ఆకులు మరియు పండ్లను ప్రభావితం చేసే శిలీంధ్ర వ్యాధి. లక్షణాలు: గుండ్రని గోధుమ మచ్చలలో వలయాల వంటి గుర్తులు కనిపించవచ్చు. వ్యాప్తి: గాలి, నీరు మరియు మొక్కల అవశేషాల ద్వారా వ్యాపించవచ్చు. నివారణ: సోకిన ఆకులను తొలగించి గాలి ప్రసరణ మెరుగుపరచండి.",
+ta:"டார்கெட் ஸ்பாட். விளக்கம்: தக்காளி இலைகள் மற்றும் பழங்களை பாதிக்கும் பூஞ்சை நோய். அறிகுறிகள்: வட்டமான பழுப்பு புள்ளிகளில் வளையங்கள் தோன்றலாம். பரவல்: காற்று, நீர் மற்றும் தாவர கழிவுகள் மூலம் பரவலாம். தடுப்பு: பாதிக்கப்பட்ட இலைகளை அகற்றி காற்றோட்டத்தை மேம்படுத்தவும்.",
+mr:"टार्गेट स्पॉट. वर्णन: टोमॅटोची पाने आणि फळांवर परिणाम करणारा बुरशीजन्य रोग. लक्षणे: गोल तपकिरी डागांमध्ये वर्तुळाकार खुणा दिसू शकतात. प्रसार: हवा, पाणी आणि संक्रमित अवशेषांमुळे पसरू शकतो. प्रतिबंध: बाधित पाने काढा आणि हवा खेळती ठेवा."
+},
 
-                const data = await response.json();
+"Tomato Yellow Leaf Curl Virus": {
+en:"Tomato Yellow Leaf Curl Virus. Description: A viral disease that can seriously affect tomato growth. Symptoms: Yellowing, upward curling of leaves and stunted plant growth. Spread: It is commonly transmitted by whiteflies. Prevention: Monitor for whiteflies, use healthy seedlings and remove severely affected plants with local expert guidance.",
+kn:"ಟೊಮೆಟೊ ಯೆಲ್ಲೋ ಲೀಫ್ ಕರ್ಲ್ ವೈರಸ್. ವಿವರಣೆ: ಇದು ಟೊಮೆಟೊ ಬೆಳವಣಿಗೆಯ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುವ ವೈರಸ್ ರೋಗ. ಲಕ್ಷಣಗಳು: ಎಲೆಗಳು ಹಳದಿಯಾಗುವುದು, ಮೇಲಕ್ಕೆ ಮುದುಡುವುದು ಮತ್ತು ಗಿಡದ ಬೆಳವಣಿಗೆ ಕುಂಠಿತವಾಗುವುದು. ಹರಡುವಿಕೆ: ಬಿಳಿ ನೊಣಗಳ ಮೂಲಕ ಹರಡುತ್ತದೆ. ತಡೆಗಟ್ಟುವಿಕೆ: ಬಿಳಿ ನೊಣಗಳನ್ನು ಗಮನಿಸಿ, ಆರೋಗ್ಯಕರ ಸಸಿಗಳನ್ನು ಬಳಸಿ ಮತ್ತು ತಜ್ಞರ ಸಲಹೆ ಪಡೆಯಿರಿ.",
+hi:"टमाटर येलो लीफ कर्ल वायरस। विवरण: यह टमाटर की वृद्धि को प्रभावित करने वाला वायरल रोग है। लक्षण: पत्तियां पीली होना, ऊपर की ओर मुड़ना और पौधे की वृद्धि रुकना। फैलाव: सफेद मक्खी के माध्यम से फैलता है। बचाव: सफेद मक्खियों पर नजर रखें और स्वस्थ पौधे लगाएं।",
+te:"టమాటా ఎల్లో లీఫ్ కర్ల్ వైరస్. వివరణ: ఇది టమాటా పెరుగుదలను ప్రభావితం చేసే వైరస్ వ్యాధి. లక్షణాలు: ఆకులు పసుపు రంగులోకి మారడం, పైకి ముడుచుకోవడం మరియు మొక్క ఎదుగుదల తగ్గడం. వ్యాప్తి: తెల్లదోమల ద్వారా వ్యాపిస్తుంది. నివారణ: తెల్లదోమలను గమనించండి, ఆరోగ్యకరమైన మొక్కలను ఉపయోగించండి.",
+ta:"தக்காளி மஞ்சள் இலை சுருள் வைரஸ். விளக்கம்: தக்காளி வளர்ச்சியை பாதிக்கும் வைரஸ் நோய். அறிகுறிகள்: இலைகள் மஞ்சளாகுதல், மேல்நோக்கி சுருட்டுதல் மற்றும் வளர்ச்சி குறைதல். பரவல்: வெள்ளை ஈக்கள் மூலம் பரவுகிறது. தடுப்பு: வெள்ளை ஈக்களை கண்காணித்து ஆரோக்கியமான நாற்றுகளைப் பயன்படுத்தவும்.",
+mr:"टोमॅटो यलो लीफ कर्ल व्हायरस. वर्णन: टोमॅटोच्या वाढीवर परिणाम करणारा विषाणूजन्य रोग. लक्षणे: पाने पिवळी होणे, वरच्या बाजूला वळणे आणि वाढ खुंटणे. प्रसार: पांढऱ्या माशीमुळे पसरतो. प्रतिबंध: पांढऱ्या माशीवर लक्ष ठेवा आणि निरोगी रोपे वापरा."
+},
 
-                if (!response.ok) {
-                    throw new Error(data.error || "Prediction failed");
-                }
+"Tomato Mosaic Virus": {
+en:"Tomato Mosaic Virus. Description: A viral disease that affects tomato leaves and plant growth. Symptoms: Mottled light and dark green patterns, leaf distortion and reduced growth. Spread: It can spread through infected plant sap, contaminated hands and tools. Prevention: Use healthy seeds, clean tools, avoid handling plants when wet and remove infected plants with expert guidance.",
+kn:"ಟೊಮೆಟೊ ಮೊಸಾಯಿಕ್ ವೈರಸ್. ವಿವರಣೆ: ಇದು ಟೊಮೆಟೊ ಎಲೆಗಳು ಮತ್ತು ಬೆಳವಣಿಗೆಯನ್ನು ಬಾಧಿಸುವ ವೈರಸ್ ರೋಗ. ಲಕ್ಷಣಗಳು: ಎಲೆಗಳಲ್ಲಿ ತಿಳಿ ಮತ್ತು ಗಾಢ ಹಸಿರು ಮಿಶ್ರ ಬಣ್ಣ ಕಾಣುತ್ತದೆ. ಹರಡುವಿಕೆ: ಸೋಂಕಿತ ಸಸ್ಯ ರಸ, ಕೈಗಳು ಮತ್ತು ಉಪಕರಣಗಳಿಂದ ಹರಡಬಹುದು. ತಡೆಗಟ್ಟುವಿಕೆ: ಆರೋಗ್ಯಕರ ಬೀಜಗಳನ್ನು ಬಳಸಿ ಮತ್ತು ಉಪಕರಣಗಳನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ.",
+hi:"टमाटर मोज़ेक वायरस। विवरण: यह टमाटर की पत्तियों और वृद्धि को प्रभावित करने वाला वायरल रोग है। लक्षण: पत्तियों पर हल्के और गहरे हरे रंग के धब्बेदार पैटर्न दिखाई देते हैं। फैलाव: संक्रमित पौधों के रस, हाथों और औजारों से फैल सकता है। बचाव: स्वस्थ बीजों का उपयोग करें और औजार साफ रखें।",
+te:"టమాటా మొజాయిక్ వైరస్. వివరణ: ఇది టమాటా ఆకులు మరియు ఎదుగుదలను ప్రభావితం చేసే వైరస్ వ్యాధి. లక్షణాలు: ఆకులపై లేత మరియు ముదురు ఆకుపచ్చ రంగు మచ్చలు కనిపిస్తాయి. వ్యాప్తి: సోకిన మొక్కల రసం, చేతులు మరియు పనిముట్ల ద్వారా వ్యాపించవచ్చు. నివారణ: ఆరోగ్యకరమైన విత్తనాలు ఉపయోగించండి మరియు పనిముట్లను శుభ్రంగా ఉంచండి.",
+ta:"தக்காளி மொசைக் வைரஸ். விளக்கம்: தக்காளி இலைகள் மற்றும் வளர்ச்சியை பாதிக்கும் வைரஸ் நோய். அறிகுறிகள்: இலைகளில் வெளிர் மற்றும் அடர் பச்சை நிற கலவை தோன்றும். பரவல்: பாதிக்கப்பட்ட தாவர சாறு, கைகள் மற்றும் கருவிகள் மூலம் பரவலாம். தடுப்பு: ஆரோக்கியமான விதைகளைப் பயன்படுத்தி கருவிகளை சுத்தமாக வைத்திருக்கவும்.",
+mr:"टोमॅटो मोझॅक व्हायरस. वर्णन: टोमॅटोची पाने आणि वाढीवर परिणाम करणारा विषाणूजन्य रोग. लक्षणे: पानांवर फिकट आणि गडद हिरव्या रंगाचे ठिपके दिसतात. प्रसार: संक्रमित झाडांचा रस, हात आणि साधनांमुळे पसरू शकतो. प्रतिबंध: निरोगी बियाणे वापरा आणि साधने स्वच्छ ठेवा."
+},
 
-                const confidence = Number(data.confidence);
+"Healthy": {
+en:"Healthy. Description: The model classifies this image as a healthy tomato leaf. Symptoms: No clear disease pattern was identified by the model. Prevention: Continue regular crop monitoring, maintain suitable watering and nutrition, and inspect plants regularly. This prediction does not guarantee that the entire plant is disease-free.",
+kn:"ಆರೋಗ್ಯಕರ. ವಿವರಣೆ: ಮಾದರಿಯ ಪ್ರಕಾರ ಈ ಟೊಮೆಟೊ ಎಲೆ ಆರೋಗ್ಯಕರವಾಗಿದೆ. ಲಕ್ಷಣಗಳು: ಮಾದರಿಗೆ ಸ್ಪಷ್ಟವಾದ ರೋಗದ ಗುರುತು ಕಂಡುಬಂದಿಲ್ಲ. ತಡೆಗಟ್ಟುವಿಕೆ: ಗಿಡಗಳನ್ನು ನಿಯಮಿತವಾಗಿ ಪರಿಶೀಲಿಸಿ ಮತ್ತು ಸರಿಯಾದ ನೀರು ಹಾಗೂ ಪೋಷಕಾಂಶಗಳನ್ನು ಒದಗಿಸಿ. ಈ ಫಲಿತಾಂಶವು ಸಂಪೂರ್ಣ ಗಿಡ ರೋಗಮುಕ್ತವಾಗಿದೆ ಎಂದು ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ.",
+hi:"स्वस्थ। विवरण: मॉडल के अनुसार यह टमाटर का पत्ता स्वस्थ दिखाई देता है। लक्षण: मॉडल को रोग का स्पष्ट पैटर्न नहीं मिला। बचाव: पौधों की नियमित जांच करें और उचित पानी व पोषण दें। यह परिणाम पूरे पौधे के रोगमुक्त होने की गारंटी नहीं है।",
+te:"ఆరోగ్యకరమైనది. వివరణ: మోడల్ ప్రకారం ఈ టమాటా ఆకు ఆరోగ్యంగా కనిపిస్తోంది. లక్షణాలు: మోడల్‌కు స్పష్టమైన వ్యాధి లక్షణాలు కనిపించలేదు. నివారణ: మొక్కలను క్రమం తప్పకుండా పరిశీలించి తగిన నీరు మరియు పోషకాలు అందించండి. ఈ ఫలితం మొత్తం మొక్క వ్యాధి రహితమని హామీ ఇవ్వదు.",
+ta:"ஆரோக்கியமானது. விளக்கம்: மாதிரியின் கணிப்பின்படி இந்த தக்காளி இலை ஆரோக்கியமாக உள்ளது. அறிகுறிகள்: தெளிவான நோய் அறிகுறி கண்டறியப்படவில்லை. தடுப்பு: செடிகளை தொடர்ந்து கண்காணித்து சரியான நீர் மற்றும் ஊட்டச்சத்து வழங்கவும். முழு செடியும் நோயற்றது என்பதற்கு இது உத்தரவாதமல்ல.",
+mr:"निरोगी. वर्णन: मॉडेलनुसार टोमॅटोचे हे पान निरोगी दिसते. लक्षणे: मॉडेलला रोगाचे स्पष्ट संकेत आढळले नाहीत. प्रतिबंध: झाडांची नियमित तपासणी करा आणि योग्य पाणी व पोषण द्या. संपूर्ण झाड रोगमुक्त आहे याची ही हमी नाही."
+}
 
-                if (!Number.isFinite(confidence)) {
-                    throw new Error("Invalid confidence returned by server.");
-                }
+};
 
-                let confidenceLabel;
 
-                if (confidence < 50) {
-                    confidenceLabel =
-                        "Low model confidence. Please upload a clearer image.";
-                }
-                else if (confidence < 75) {
-                    confidenceLabel =
-                        "Moderate model confidence.";
-                }
-                else {
-                    confidenceLabel =
-                        "Higher model confidence.";
-                }
+// ==========================================
+// 3. CROP DISPLAY NAMES
+// ==========================================
 
-                document.getElementById("result").innerText =
-                    "Disease: " + data.disease +
-                    "\nModel confidence: " + confidence.toFixed(2) + "%" +
-                    "\n" + confidenceLabel +
-                    "\n" + data.message;
+const cropNames = {
+    tomato: {
+        en:"Tomato",kn:"ಟೊಮೆಟೊ",hi:"टमाटर",
+        te:"టమాటా",ta:"தக்காளி",mr:"टोमॅटो"
+    },
+    potato: {
+        en:"Potato",kn:"ಆಲೂಗಡ್ಡೆ",hi:"आलू",
+        te:"బంగాళాదుంప",ta:"உருளைக்கிழங்கு",mr:"बटाटा"
+    },
+    paddy: {
+        en:"Paddy",kn:"ಭತ್ತ",hi:"धान",
+        te:"వరి",ta:"நெல்",mr:"भात"
+    },
+    cotton: {
+        en:"Cotton",kn:"ಹತ್ತಿ",hi:"कपास",
+        te:"పత్తి",ta:"பருத்தி",mr:"कापूस"
+    },
+    maize: {
+        en:"Maize",kn:"ಮೆಕ್ಕೆಜೋಳ",hi:"मक्का",
+        te:"మొక్కజొన్న",ta:"மக்காச்சோளம்",mr:"मका"
+    }
+};
 
-                showTreatmentGuidance(data.disease, confidence);
+</script>
 
-            }
-            catch (error) {
+<!-- PART 3 WILL CONTINUE HERE -->
 
-                document.getElementById("result").innerText =
-                    "Detection failed: " + error.message;
+<script>
 
-                document.getElementById("treatmentGuidance").innerHTML = "";
+// ==========================================
+// 4. APPLICATION CONFIGURATION
+// ==========================================
 
-            }
+let currentLanguage = "en";
+let currentDisease = "";
+let currentGuidance = "";
+let currentVoice = null;
+
+const API_BASE = "";
+
+const speechLanguageMap = {
+    en:"en-IN",
+    kn:"kn-IN",
+    hi:"hi-IN",
+    te:"te-IN",
+    ta:"ta-IN",
+    mr:"mr-IN"
+};
+
+
+// ==========================================
+// 5. LANGUAGE CHANGE
+// ==========================================
+
+function changeLanguage(language) {
+
+    currentLanguage = translations[language] ? language : "en";
+
+    document.documentElement.lang = currentLanguage;
+
+    const dictionary = translations[currentLanguage];
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        const key = element.dataset.i18n;
+
+        if (dictionary[key]) {
+            element.textContent = dictionary[key];
         }
 
+    });
+
+    document.getElementById("languageSelect").value = currentLanguage;
+
+    updateCropStatus();
+
+    if (currentDisease && diseaseGuidance[currentDisease]) {
+        displayDiseaseGuidance(currentDisease);
+    }
+}
 
 
-        // 2. TREATMENT AND PREVENTION GUIDANCE
+// ==========================================
+// 6. CROP SELECTION
+// ==========================================
 
-        function showTreatmentGuidance(disease, confidence) {
+function updateCropStatus() {
 
-            const guidance =
-                document.getElementById("treatmentGuidance");
+    const crop = document.getElementById("cropSelect").value;
 
-            if (confidence < 50) {
+    const status = document.getElementById("cropStatus");
 
-                guidance.innerHTML = `
-                    <div class="treatment">
-                        <h3>⚠️ Uncertain Prediction</h3>
+    if (crop === "tomato") {
 
-                        <p>
-                            The model confidence is low.
-                            A reliable disease identification
-                            cannot be made from this result.
-                        </p>
+        const messages = {
+            en:"Tomato disease detection is currently available.",
+            kn:"ಟೊಮೆಟೊ ರೋಗ ಪತ್ತೆ ಪ್ರಸ್ತುತ ಲಭ್ಯವಿದೆ.",
+            hi:"टमाटर रोग पहचान अभी उपलब्ध है।",
+            te:"టమాటా వ్యాధి గుర్తింపు ప్రస్తుతం అందుబాటులో ఉంది.",
+            ta:"தக்காளி நோய் கண்டறிதல் தற்போது கிடைக்கிறது.",
+            mr:"टोमॅटो रोग ओळख सध्या उपलब्ध आहे."
+        };
 
-                        <ul>
-                            <li>Try uploading a clearer leaf image.</li>
-                            <li>Check more than one leaf on the plant.</li>
-                            <li>Ask an agricultural expert to confirm the symptoms.</li>
-                        </ul>
-                    </div>
-                `;
+        status.textContent = messages[currentLanguage];
 
-                return;
-            }
+    } else {
 
-            const diseaseGuidance = {
+        const messages = {
+            en:"Detection for this crop is not available in the current prototype. Please select Tomato for AI detection.",
+            kn:"ಈ ಬೆಳೆಗೆ ಪ್ರಸ್ತುತ ಮಾದರಿಯಲ್ಲಿ ರೋಗ ಪತ್ತೆ ಲಭ್ಯವಿಲ್ಲ. AI ಪತ್ತೆಗಾಗಿ ಟೊಮೆಟೊ ಆಯ್ಕೆಮಾಡಿ.",
+            hi:"इस फसल के लिए अभी पहचान उपलब्ध नहीं है। AI पहचान के लिए टमाटर चुनें।",
+            te:"ఈ పంటకు ప్రస్తుతం గుర్తింపు అందుబాటులో లేదు. AI గుర్తింపు కోసం టమాటాను ఎంచుకోండి.",
+            ta:"இந்த பயிருக்கு தற்போது கண்டறிதல் கிடைக்கவில்லை. AI கண்டறிதலுக்கு தக்காளியைத் தேர்ந்தெடுக்கவும்.",
+            mr:"या पिकासाठी सध्या रोग ओळख उपलब्ध नाही. AI ओळखीसाठी टोमॅटो निवडा."
+        };
 
-                "Bacterial Spot": {
-                    explanation:
-                        "A possible bacterial disease that can affect tomato leaves and fruit.",
+        status.textContent = messages[currentLanguage];
 
-                    practices: [
-                        "Avoid handling plants when foliage is wet.",
-                        "Remove fallen infected plant material appropriately.",
-                        "Keep tools and growing areas clean.",
-                        "Seek expert confirmation before treatment."
-                    ]
-                },
+    }
+}
 
-                "Early Blight": {
-                    explanation:
-                        "A fungal disease that commonly affects older tomato leaves.",
+document.getElementById("cropSelect")
+.addEventListener("change", updateCropStatus);
 
-                    practices: [
-                        "Remove fallen affected leaves from the growing area.",
-                        "Maintain good spacing and airflow between plants.",
-                        "Avoid unnecessary wetting of foliage.",
-                        "Use crop rotation where practical."
-                    ]
-                },
 
-                "Late Blight": {
-                    explanation:
-                        "A potentially serious tomato disease that can spread rapidly in favourable conditions.",
+// ==========================================
+// 7. IMAGE PREVIEW
+// ==========================================
 
-                    practices: [
-                        "Inspect plants regularly for changing symptoms.",
-                        "Avoid moving potentially infected plant material.",
-                        "Maintain good airflow around plants.",
-                        "Seek prompt advice from an agricultural expert."
-                    ]
-                },
+const leafImage = document.getElementById("leafImage");
 
-                "Leaf Mold": {
-                    explanation:
-                        "A fungal disease commonly associated with humid conditions.",
+leafImage.addEventListener("change", function() {
 
-                    practices: [
-                        "Improve airflow around tomato plants.",
-                        "Avoid prolonged leaf wetness.",
-                        "Monitor plants regularly.",
-                        "Remove fallen plant debris."
-                    ]
-                },
+    const file = this.files[0];
 
-                "Septoria Leaf Spot": {
-                    explanation:
-                        "A fungal leaf disease that can cause spots on tomato foliage.",
+    const preview = document.getElementById("imagePreview");
 
-                    practices: [
-                        "Remove fallen affected leaves.",
-                        "Keep foliage as dry as practical.",
-                        "Maintain good spacing between plants.",
-                        "Use crop rotation where possible."
-                    ]
-                },
+    preview.style.display = "none";
 
-                "Spider Mites": {
-                    explanation:
-                        "Tiny pests that can damage tomato leaves.",
+    if (!file) return;
 
-                    practices: [
-                        "Inspect the underside of leaves regularly.",
-                        "Monitor plants for signs of pest activity.",
-                        "Encourage beneficial insects where appropriate.",
-                        "Ask an agricultural expert to confirm pest identification."
-                    ]
-                },
+    if (!["image/jpeg","image/png"].includes(file.type)) {
 
-                "Target Spot": {
-                    explanation:
-                        "A possible fungal leaf disease affecting tomato plants.",
+        document.getElementById("detectionMessage").textContent =
+            "Please select a JPG or PNG image.";
 
-                    practices: [
-                        "Remove fallen affected plant material.",
-                        "Maintain adequate airflow.",
-                        "Avoid unnecessary leaf wetness.",
-                        "Monitor plants for changes in symptoms."
-                    ]
-                },
+        this.value = "";
+        return;
+    }
 
-                "Tomato Yellow Leaf Curl Virus": {
-                    explanation:
-                        "A viral disease that can cause yellowing and curling of tomato leaves.",
+    const reader = new FileReader();
 
-                    practices: [
-                        "Inspect plants regularly for symptoms.",
-                        "Seek expert confirmation of the diagnosis.",
-                        "Monitor nearby plants for similar symptoms.",
-                        "Ask an agricultural expert about appropriate crop-management measures."
-                    ]
-                },
+    reader.onload = function(event) {
 
-                "Tomato Mosaic Virus": {
-                    explanation:
-                        "A viral disease that can cause mosaic-like patterns and leaf distortion.",
+        preview.src = event.target.result;
+        preview.style.display = "block";
 
-                    practices: [
-                        "Keep tools and hands clean when handling plants.",
-                        "Avoid unnecessary handling of suspected infected plants.",
-                        "Remove plant debris appropriately.",
-                        "Seek expert confirmation and management advice."
-                    ]
-                },
+    };
 
-                "Healthy": {
-                    explanation:
-                        "The model predicts that the uploaded leaf belongs to the healthy category.",
+    reader.readAsDataURL(file);
 
-                    practices: [
-                        "Continue regular plant inspections.",
-                        "Maintain suitable growing conditions.",
-                        "Keep the growing area clean.",
-                        "Monitor plants for new symptoms."
-                    ]
+});
+
+
+// ==========================================
+// 8. API REQUEST HELPER
+// ==========================================
+
+async function apiRequest(endpoint, options = {}) {
+
+    const response = await fetch(API_BASE + endpoint, options);
+
+    let data;
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error("The server returned an invalid response.");
+    }
+
+    if (!response.ok) {
+
+        throw new Error(
+            data.error ||
+            data.message ||
+            "Request failed. Please check the Flask backend."
+        );
+
+    }
+
+    return data;
+}
+
+
+// ==========================================
+// 9. DISEASE EXPLANATION DISPLAY
+// ==========================================
+
+function displayDiseaseGuidance(disease) {
+
+    const guidance = diseaseGuidance[disease];
+
+    if (!guidance) return;
+
+    currentDisease = disease;
+
+    currentGuidance = guidance[currentLanguage] || guidance.en;
+
+    const parts = currentGuidance.split(/(?=Symptoms:|Spread:|Prevention:|लक्षण:|फैलाव:|बचाव:|ಲಕ್ಷಣಗಳು:|ಹರಡುವಿಕೆ:|ತಡೆಗಟ್ಟುವಿಕೆ:|లక్షణాలు:|వ్యాప్తి:|నివారణ:|அறிகுறிகள்:|பரவல்:|தடுப்பு:|लक्षणे:|प्रसार:|प्रतिबंध:)/);
+
+    const languageLabels = {
+        en:["Description","Symptoms","Spread","Prevention"],
+        kn:["ವಿವರಣೆ","ಲಕ್ಷಣಗಳು","ಹರಡುವಿಕೆ","ತಡೆಗಟ್ಟುವಿಕೆ"],
+        hi:["विवरण","लक्षण","फैलाव","बचाव"],
+        te:["వివరణ","లక్షణాలు","వ్యాప్తి","నివారణ"],
+        ta:["விளக்கம்","அறிகுறிகள்","பரவல்","தடுப்பு"],
+        mr:["वर्णन","लक्षणे","प्रसार","प्रतिबंध"]
+    };
+
+    const labels = languageLabels[currentLanguage];
+
+    // The first part contains the disease description.
+    document.getElementById("diseaseDescription").textContent =
+        parts[0] || currentGuidance;
+
+    // Keep the full explanation available in the voice assistant.
+    document.getElementById("symptoms").textContent =
+        parts[1] || currentGuidance;
+
+    document.getElementById("spread").textContent =
+        parts[2] || currentGuidance;
+
+    document.getElementById("prevention").textContent =
+        parts.slice(3).join(" ") || currentGuidance;
+
+    document.getElementById("voiceStatus").textContent =
+        "Explanation language: " + currentLanguage.toUpperCase();
+
+}
+
+
+// ==========================================
+// 10. DISEASE DETECTION
+// ==========================================
+
+document.getElementById("detectForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const crop = document.getElementById("cropSelect").value;
+
+    const file = document.getElementById("leafImage").files[0];
+
+    const message = document.getElementById("detectionMessage");
+
+    const button = document.getElementById("detectButton");
+
+    const result = document.getElementById("detectionResult");
+
+    if (!file) {
+
+        message.textContent = "Please upload a leaf image.";
+        return;
+
+    }
+
+    if (crop !== "tomato") {
+
+        message.textContent =
+            "AI detection is currently available only for Tomato.";
+
+        result.style.display = "none";
+
+        return;
+
+    }
+
+    const formData = new FormData();
+
+    formData.append("image", file);
+    formData.append("crop", crop);
+
+    button.disabled = true;
+    button.textContent = "Analysing image...";
+
+    message.textContent =
+        "Please wait. CropDoctor is analysing your image.";
+
+    result.style.display = "none";
+
+    speechSynthesis.cancel();
+
+    try {
+
+        const data = await apiRequest("/detect", {
+            method:"POST",
+            body:formData
+        });
+
+        const disease =
+            data.disease ||
+            data.predicted_class ||
+            data.prediction;
+
+        if (!disease) {
+            throw new Error("Disease prediction was not found in the server response.");
+        }
+
+        document.getElementById("resultCrop").textContent =
+            cropNames[crop][currentLanguage];
+
+        document.getElementById("diseaseName").textContent = disease;
+
+        const confidence = Number(data.confidence);
+
+        document.getElementById("confidenceValue").textContent =
+            Number.isFinite(confidence)
+            ? confidence.toFixed(2) + "%"
+            : "Not available";
+
+        const severity = Number(data.severity);
+
+        document.getElementById("severityValue").textContent =
+            Number.isFinite(severity)
+            ? severity.toFixed(1) + "%"
+            : "Not available";
+
+        document.getElementById("severityFill").style.width =
+            Number.isFinite(severity)
+            ? Math.max(0,Math.min(100,severity)) + "%"
+            : "0%";
+
+        displayDiseaseGuidance(disease);
+
+        document.getElementById("expertWarning").textContent =
+            data.warning ||
+            "This is an experimental AI prediction. Please confirm with an agricultural expert before making crop-treatment decisions.";
+
+        result.style.display = "block";
+
+        message.textContent =
+            "Analysis completed successfully.";
+
+        result.scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    } catch(error) {
+
+        message.textContent = "Error: " + error.message;
+
+    } finally {
+
+        button.disabled = false;
+
+        button.textContent =
+            translations[currentLanguage].detectButton;
+
+    }
+
+});
+
+
+// ==========================================
+// 11. VOICE ASSISTANT
+// ==========================================
+
+function getAvailableVoice(languageCode) {
+
+    const voices = speechSynthesis.getVoices();
+
+    const regionalVoice = voices.find(voice =>
+        voice.lang.toLowerCase() === languageCode.toLowerCase()
+    );
+
+    if (regionalVoice) return regionalVoice;
+
+    const languagePrefix = languageCode.split("-")[0].toLowerCase();
+
+    return voices.find(voice =>
+        voice.lang.toLowerCase().startsWith(languagePrefix)
+    ) || null;
+
+}
+
+function startVoice() {
+
+    if (!currentGuidance) {
+
+        document.getElementById("voiceStatus").textContent =
+            "Please detect a disease first.";
+
+        return;
+
+    }
+
+    if (!("speechSynthesis" in window)) {
+
+        document.getElementById("voiceStatus").textContent =
+            "Voice assistance is not supported by this browser.";
+
+        return;
+
+    }
+
+    speechSynthesis.cancel();
+
+    const languageCode = speechLanguageMap[currentLanguage];
+
+    const utterance = new SpeechSynthesisUtterance(currentGuidance);
+
+    utterance.lang = languageCode;
+
+    utterance.rate = 0.85;
+    utterance.pitch = 1;
+
+    currentVoice = getAvailableVoice(languageCode);
+
+    if (currentVoice) {
+
+        utterance.voice = currentVoice;
+
+        document.getElementById("voiceStatus").textContent =
+            "Speaking in " + currentLanguage.toUpperCase();
+
+    } else {
+
+        document.getElementById("voiceStatus").textContent =
+            "A suitable language voice is not installed in your browser. Please check your browser's available voices.";
+
+    }
+
+    utterance.onend = function() {
+
+        document.getElementById("voiceStatus").textContent =
+            "Voice explanation completed.";
+
+    };
+
+    utterance.onerror = function() {
+
+        document.getElementById("voiceStatus").textContent =
+            "Voice playback could not be completed.";
+
+    };
+
+    speechSynthesis.speak(utterance);
+
+}
+
+document.getElementById("listenButton")
+.addEventListener("click", startVoice);
+
+document.getElementById("pauseButton")
+.addEventListener("click", function() {
+
+    if (speechSynthesis.speaking) {
+        speechSynthesis.pause();
+
+        document.getElementById("voiceStatus").textContent =
+            "Voice paused.";
+    }
+
+});
+
+document.getElementById("resumeButton")
+.addEventListener("click", function() {
+
+    if (speechSynthesis.paused) {
+        speechSynthesis.resume();
+
+        document.getElementById("voiceStatus").textContent =
+            "Voice resumed.";
+    }
+
+});
+
+document.getElementById("stopButton")
+.addEventListener("click", function() {
+
+    speechSynthesis.cancel();
+
+    document.getElementById("voiceStatus").textContent =
+        "Voice stopped.";
+
+});
+
+
+// ==========================================
+// 12. WEATHER RISK ESTIMATOR
+// ==========================================
+
+document.getElementById("weatherForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const result = document.getElementById("weatherResult");
+
+    const temperature =
+        Number(document.getElementById("temperature").value);
+
+    const humidity =
+        Number(document.getElementById("humidity").value);
+
+    const rainfall =
+        Number(document.getElementById("rainfall").value);
+
+    try {
+
+        const data = await apiRequest("/weather", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({
+                temperature,
+                humidity,
+                rainfall
+            })
+        });
+
+        result.textContent =
+            data.message ||
+            data.risk ||
+            data.result ||
+            JSON.stringify(data);
+
+    } catch(error) {
+
+        result.textContent = "Error: " + error.message;
+
+    }
+
+});
+
+
+// ==========================================
+// 13. VILLAGE OUTBREAK REPORTS
+// ==========================================
+
+document.getElementById("outbreakForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const reports = Number(
+        document.getElementById("reports").value
+    );
+
+    const result = document.getElementById("outbreakResult");
+
+    try {
+
+        const data = await apiRequest("/outbreak", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify({reports})
+        });
+
+        result.textContent =
+            data.message ||
+            data.risk ||
+            data.result ||
+            JSON.stringify(data);
+
+    } catch(error) {
+
+        result.textContent = "Error: " + error.message;
+
+    }
+
+});
+
+
+// ==========================================
+// 14. CROP INFORMATION
+// ==========================================
+
+document.getElementById("cropInfoButton")
+.addEventListener("click", async function() {
+
+    const crop = document.getElementById("infoCrop").value;
+
+    const result = document.getElementById("cropInfoResult");
+
+    result.textContent = "Loading crop information...";
+
+    try {
+
+        const data = await apiRequest(
+            "/crop-info?crop=" + encodeURIComponent(crop)
+        );
+
+        result.replaceChildren();
+
+        function addCropInfo(label,value) {
+
+            if (value === undefined || value === null) return;
+
+            const paragraph = document.createElement("p");
+
+            paragraph.textContent = label + ": " + value;
+
+            result.appendChild(paragraph);
+
+        }
+
+        if (typeof data === "string") {
+
+            result.textContent = data;
+
+        } else {
+
+            Object.entries(data).forEach(([key,value]) => {
+
+                if (typeof value === "object" && value !== null) {
+                    value = JSON.stringify(value);
                 }
 
-            };
+                addCropInfo(
+                    key.replace(/_/g," "),
+                    value
+                );
 
-            const info = diseaseGuidance[disease];
-
-            if (!info) {
-
-                guidance.innerHTML = `
-                    <div class="treatment">
-                        <h3>General Crop Guidance</h3>
-                        <p>
-                            No specific guidance is available
-                            for this prediction. Please consult
-                            an agricultural expert.
-                        </p>
-                    </div>
-                `;
-
-                return;
-            }
-
-            const listItems = info.practices
-                .map(item => `<li>${item}</li>`)
-                .join("");
-
-            guidance.innerHTML = `
-                <div class="treatment">
-
-                    <h3>🌿 Guidance for ${disease}</h3>
-
-                    <p><strong>About:</strong> ${info.explanation}</p>
-
-                    <strong>Suggested management practices:</strong>
-
-                    <ul>
-                        ${listItems}
-                    </ul>
-
-                    <p class="warning">
-                        This is general educational guidance,
-                        not a confirmed diagnosis or chemical recommendation.
-                    </p>
-
-                    <p>
-                        Consult a qualified agricultural expert
-                        for verified treatment and registered product information.
-                    </p>
-
-                </div>
-            `;
-        }
-
-
-
-        // 3. VILLAGE OUTBREAK DETECTION
-
-        async function checkOutbreak() {
-
-            const reportsValue =
-                document.getElementById("reports").value;
-
-            const reports = Number(reportsValue);
-
-            if (
-                reportsValue.trim() === "" ||
-                !Number.isInteger(reports) ||
-                reports < 0
-            ) {
-                alert("Please enter a valid number of reports.");
-                return;
-            }
-
-            document.getElementById("outbreakResult").innerText =
-                "Checking outbreak risk...";
-
-            try {
-
-                const response = await fetch("/outbreak", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        reports: reports
-                    })
-                });
-
-                const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(data.error || "Request failed");
-                }
-
-                document.getElementById("outbreakResult").innerText =
-                    "Total Reports: " + data.total_reports +
-                    "\nOutbreak Risk: " + data.outbreak_risk;
-
-            }
-            catch (error) {
-
-                document.getElementById("outbreakResult").innerText =
-                    "Error: " + error.message;
-
-            }
-        }
-
-
-
-        // 4. WEATHER-BASED DISEASE FORECAST
-
-        async function checkWeather() {
-
-            const temperatureValue =
-                document.getElementById("temperature").value;
-
-            const humidityValue =
-                document.getElementById("humidity").value;
-
-            const rainfallValue =
-                document.getElementById("rainfall").value;
-
-            if (
-                temperatureValue.trim() === "" ||
-                humidityValue.trim() === "" ||
-                rainfallValue.trim() === ""
-            ) {
-                alert("Please enter all weather values.");
-                return;
-            }
-
-            const temperature = Number(temperatureValue);
-            const humidity = Number(humidityValue);
-            const rainfall = Number(rainfallValue);
-
-            if (
-                !Number.isFinite(temperature) ||
-                !Number.isFinite(humidity) ||
-                !Number.isFinite(rainfall) ||
-                humidity < 0 || humidity > 100 ||
-                rainfall < 0
-            ) {
-                alert("Please enter valid weather values.");
-                return;
-            }
-
-            document.getElementById("weatherResult").innerText =
-                "Checking weather risk...";
-
-            try {
-
-                const response = await fetch("/weather", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        temperature: temperature,
-                        humidity: humidity,
-                        rainfall: rainfall
-                    })
-                });
-
-                const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(data.error || "Weather check failed");
-                }
-
-                document.getElementById("weatherResult").innerText =
-                    "Temperature: " + data.temperature + " °C" +
-                    "\nHumidity: " + data.humidity + "%" +
-                    "\nRainfall: " + data.rainfall + " mm" +
-                    "\nDisease Risk: " + data.disease_risk;
-
-            }
-            catch (error) {
-
-                document.getElementById("weatherResult").innerText =
-                    "Error: " + error.message;
-
-            }
-        }
-
-
-
-        // 5. SPRAY COST CALCULATOR
-
-        function calculateCost() {
-
-            const areaValue =
-                document.getElementById("area").value;
-
-            const costValue =
-                document.getElementById("cost").value;
-
-            const area = Number(areaValue);
-            const cost = Number(costValue);
-
-            if (
-                areaValue.trim() === "" ||
-                costValue.trim() === "" ||
-                !Number.isFinite(area) ||
-                !Number.isFinite(cost) ||
-                area <= 0 ||
-                cost < 0
-            ) {
-                alert("Please enter a valid area and cost.");
-                return;
-            }
-
-            const totalCost = area * cost;
-
-            document.getElementById("total").innerText =
-                "Total Estimated Cost: ₹" +
-                totalCost.toFixed(2);
+            });
 
         }
 
-    </script>
+    } catch(error) {
+
+        result.textContent = "Error: " + error.message;
+
+    }
+
+});
+
+
+// ==========================================
+// 15. SPRAY COST ESTIMATOR
+// ==========================================
+
+document.getElementById("sprayForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const area = Number(
+        document.getElementById("area").value
+    );
+
+    const cost = Number(
+        document.getElementById("costPerAcre").value
+    );
+
+    const result = document.getElementById("sprayResult");
+
+    if (
+        !Number.isFinite(area) ||
+        !Number.isFinite(cost) ||
+        area <= 0 ||
+        cost < 0
+    ) {
+
+        result.textContent = "Please enter valid values.";
+        return;
+
+    }
+
+    const total = area * cost;
+
+    result.textContent =
+        "Estimated total cost: ₹" +
+        total.toLocaleString("en-IN", {
+            maximumFractionDigits:2
+        });
+
+});
+
+
+// ==========================================
+// 16. DOSE PRICE SUBMISSION
+// ==========================================
+
+const doseEntryForm = document.getElementById("doseEntryForm");
+
+doseEntryForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById("doseEntryMessage");
+    const button = document.getElementById("doseSubmitButton");
+
+    const priceData = {
+        owner_name: document.getElementById("doseOwnerName").value.trim(),
+        dose_name: document.getElementById("doseName").value.trim(),
+        amount: Number(document.getElementById("doseAmount").value)
+    };
+
+    if (!priceData.owner_name || !priceData.dose_name ||
+        !Number.isFinite(priceData.amount) || priceData.amount <= 0) {
+        message.textContent = "Please enter a valid owner name, dose name and amount.";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+    message.textContent = "Submitting price...";
+
+    try {
+        const data = await apiRequest("/dose-prices", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(priceData)
+        });
+
+        message.textContent = data.message || "Price submitted successfully.";
+        doseEntryForm.reset();
+    } catch (error) {
+        message.textContent = "Error: " + error.message;
+    } finally {
+        button.disabled = false;
+        button.textContent = "Submit Price";
+    }
+});
+
+
+// ==========================================
+// 17. SEARCH AND COMPARE DOSE PRICES
+// ==========================================
+
+document.getElementById("doseSearchForm")
+.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const doseName = document.getElementById("doseSearchName").value.trim();
+    const message = document.getElementById("doseSearchMessage");
+    const results = document.getElementById("dosePriceResults");
+    const button = document.getElementById("doseSearchButton");
+
+    results.replaceChildren();
+
+    if (!doseName) {
+        message.textContent = "Please enter a dose name.";
+        return;
+    }
+
+    message.textContent = "Searching prices...";
+    button.disabled = true;
+
+    try {
+        const data = await apiRequest(
+            "/dose-prices?dose=" + encodeURIComponent(doseName)
+        );
+
+        const prices = data.prices || [];
+
+        if (prices.length === 0) {
+            message.textContent = "No prices found for this dose name.";
+            return;
+        }
+
+        const lowestPrice = Math.min(...prices.map(item => Number(item.amount)));
+        message.textContent = prices.length + " price listing(s) found. Lowest price is highlighted in green.";
+
+        prices.forEach(item => {
+            const card = document.createElement("article");
+            const amount = Number(item.amount);
+            const isLowest = amount === lowestPrice;
+            card.className = isLowest ? "dose-price-card lowest" : "dose-price-card";
+
+            if (isLowest) {
+                const label = document.createElement("span");
+                label.className = "lowest-label";
+                label.textContent = "LOWEST PRICE";
+                card.appendChild(label);
+            }
+
+            const heading = document.createElement("h4");
+            heading.textContent = item.dose_name || "Dose";
+
+            const owner = document.createElement("p");
+            owner.textContent = "Owner: " + (item.owner_name || "Not provided");
+
+            const price = document.createElement("div");
+            price.className = "dose-price-amount";
+            price.textContent = "₹" + amount.toLocaleString("en-IN", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+
+            card.appendChild(heading);
+            card.appendChild(owner);
+            card.appendChild(price);
+            results.appendChild(card);
+        });
+    } catch (error) {
+        message.textContent = "Error: " + error.message;
+    } finally {
+        button.disabled = false;
+    }
+});
+
+
+// ==========================================
+// 18. INITIAL PAGE SETUP
+// ==========================================
+
+changeLanguage("en");
+
+updateCropStatus();
+
+document.getElementById("detectionResult").style.display = "none";
+
+if ("speechSynthesis" in window) {
+
+    speechSynthesis.getVoices();
+
+    speechSynthesis.onvoiceschanged = function() {
+        speechSynthesis.getVoices();
+    };
+
+}
+
+</script>
 
 </body>
 </html>
